@@ -5,57 +5,76 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>MarketMind</title>
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:Arial;background:#081421;color:#edf4fa}
-header,nav{background:#10243b;text-align:center;padding:16px}h1,h2,h3{color:#36d399}
-nav{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;padding-top:0}
-button{background:#16a870;color:#fff;border:0;padding:11px 15px;border-radius:8px;font-weight:bold}
-.secondary{background:#263e52}main{max-width:850px;margin:auto;padding:18px}
-.card{background:#13283a;padding:18px;border-radius:12px;border:1px solid #244158}
-p{line-height:1.7}.small{color:#9bb2c1;font-size:13px}
-.badge{background:#f59e0b;color:#111;padding:4px 9px;border-radius:20px;font-size:12px;font-weight:bold}
-.option{display:block;width:100%;text-align:left;margin:8px 0;background:#203e52}
-.correct{background:#14532d!important}.wrong{background:#7f1d1d!important}
-textarea{width:100%;height:130px;background:#0b1c2a;color:#fff;border-radius:8px;padding:12px}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#071522;color:#fff;padding-bottom:85px}
+header{padding:20px;background:#0b2236;position:sticky;top:0}
+h1{margin:0;color:#36d399}
+header p{margin:5px 0 0;color:#b7c9d6}
+main{padding:16px;max-width:700px;margin:auto}
+.card{background:#102b40;padding:20px;border-radius:18px;margin-bottom:16px}
+button{width:100%;padding:14px;margin:8px 0;border:0;border-radius:12px;background:#36d399;color:#06251a;font-size:16px;font-weight:bold}
+.secondary{background:#203e52;color:#fff}
+textarea,input{width:100%;padding:13px;border-radius:12px;border:0;margin:8px 0;font-size:16px}
+.small{color:#b7c9d6;font-size:14px}
+nav{position:fixed;bottom:0;left:0;right:0;background:#0b2236;display:flex;padding:8px}
+nav button{flex:1;margin:4px;padding:10px 2px;font-size:13px;background:transparent;color:#fff}
+.bar{background:#203e52;border-radius:20px;height:14px;overflow:hidden}
+.fill{background:#36d399;height:14px}
 </style>
 </head>
 <body>
-<header><h1>MarketMind</h1><p>Learn. Practice. Understand. Improve.</p></header>
-<nav><button onclick="home()">Home</button><button onclick="learn()">Learn</button><button onclick="notes()">My Notes</button><button onclick="profile()">Profile</button></nav>
+
+<header>
+<h1>MarketMind</h1>
+<p>3 Months • 1 Hour a Day</p>
+</header>
+
 <main id="app"></main>
+
+<nav>
+<button onclick="home()">🏠<br>Home</button>
+<button onclick="briefing()">📰<br>Briefing</button>
+<button onclick="lesson()">📘<br>Lesson</button>
+<button onclick="notes()">📝<br>Notes</button>
+<button onclick="practice()">🎯<br>Practice</button>
+</nav>
+
 <script>
-const lessons=[
-{day:1,title:"Introduction to Stock Market",en:"The stock market is where shares of companies are bought and sold. Companies raise money and investors become part owners.",te:"Stock market ante companies shares koni amme place. Investors chinna owners avtారు.",exEn:"A company can sell shares to raise money for growth.",exTe:"Company grow avvalante shares ammi money collect chestundi.",points:["Connects companies and investors","Price changes by demand and supply","Investing has return and risk"],quiz:[
-{q:"What is the stock market?",o:["Place to buy and sell shares","Bank","Vegetable market","Office"],a:0,w:"Shares are bought and sold here. / Shares ikkade kontaru, ammutaru."},
-{q:"Why do companies sell shares?",o:["To close","To raise money","To avoid customers","To stop work"],a:1,w:"To raise money for growth. / Grow avvadam kosam."},
-{q:"True or False: Prices never change.",o:["True","False"],a:1,w:"Demand and supply change. / Demand supply maruthayi."},
-{q:"Many buyers, few sellers. Price may:",o:["Go up","Become zero","Stay fixed","Always fall"],a:0,w:"High demand can push price up."},
-{q:"Buying without understanding is:",o:["Research","Risky","Guaranteed profit","No risk"],a:1,w:"Learn first. / Mundu nerchukovali."}]},
-{day:2,title:"What are Shares?",en:"A share is a small unit of ownership in a company.",te:"Share ante company lo chinna ownership piece.",exEn:"1000 shares total, you buy 10 = 1% ownership.",exTe:"1000 shares lo 10 konnav ante 1% ownership.",points:["Share means part ownership","Owners are shareholders","Price can go up or down"],quiz:[
-{q:"A share represents:",o:["Loan","Small ownership","Salary","Product"],a:1,w:"Share is part ownership."},
-{q:"Share owner is called:",o:["Customer","Shareholder","Manager","Seller"],a:1,w:"Shareholder antaru."},
-{q:"True or False: Price always increases.",o:["True","False"],a:1,w:"Price can go up or down."},
-{q:"2000 shares, you own 20 =",o:["10%","1%","20%","0.1%"],a:1,w:"20/2000 = 1%"},
-{q:"Company grows well, price may:",o:["Increase","Become zero","Stay fixed","Never react"],a:0,w:"May increase, no guarantee."}]}
-];
-let cur=null,qi=0,score=0,done=false,wrong=[],mode="lesson";
 const $=id=>document.getElementById(id);
-const day=()=>parseInt(localStorage.getItem("mmDay")||"1");
-const level=()=>localStorage.getItem("mmLevel")||"Basic";
-function home(){$("app").innerHTML=`<div class="card"><h2>Welcome to MarketMind</h2><p>Level: <b>${level()}</b></p><p>Today's Lesson: <b>Day ${Math.min(day(),2)}</b></p><button onclick="briefing()">▶ Start Today's Learning</button><p class="small">Market Briefing → Previous Recap → Today's Lesson</p><h3>Select Level</h3><button onclick="setLevel('Basic')">Basic</button> <button onclick="setLevel('Medium')">Medium</button> <button onclick="setLevel('Advanced')">Advanced</button></div>`}
-function setLevel(l){localStorage.setItem("mmLevel",l);home()}
-function briefing(){$("app").innerHTML=`<div class="card"><span class="badge">DEMO DATA - NOT REAL</span><p class="small">STEP 1 / 3 • 5 MINUTES</p><h2>📰 Daily Market Briefing</h2><h3>🇮🇳 Indian Markets</h3><p><b>Nifty 50:</b> Demo example.</p><p><b>Sensex:</b> Demo example.</p><h3>🌍 Global Markets</h3><p>US and Asian markets can affect India.</p><h3>🤔 Beginner ga ardham chesukovali</h3><p>English: One day movement does not decide long-term value.</p><p>Tenglish: Okka roju perigindi ani manchi company kadu, padindi ani chedda company kadu.</p><button onclick="recap()">Next: Previous Class Recap →</button></div>`}
-function recap(){if(day()<=1){$("app").innerHTML=`<div class="card"><p class="small">STEP 2 / 3</p><h2>Previous Class Recap</h2><p>Previous class ledu bro, recap skip.</p><button onclick="openLesson(1)">Start Day 1 →</button></div>`;return}cur=lessons[Math.min(day()-1,2)-1];$("app").innerHTML=`<div class="card"><p class="small">STEP 2 / 3</p><h2>🔁 Previous Class Recap</h2><h3>Day ${cur.day}: ${cur.title}</h3><p>${cur.te}</p>${cur.points.map(p=>`<p>✅ ${p}</p>`).join("")}<button onclick="startQuiz('revision')">Start 5 Revision Questions</button></div>`}
-function learn(){let h=`<div class="card"><h2>Your Lessons</h2>`;lessons.forEach(l=>{let lock=l.day>day();h+=`<button class="option" ${lock?"disabled":""} onclick="openLesson(${l.day})">${lock?"🔒":"📘"} Day ${l.day}: ${l.title}</button>`});$("app").innerHTML=h+"</div>"}
-function openLesson(d){mode="lesson";cur=lessons[d-1];$("app").innerHTML=`<div class="card"><p class="small">STEP 3 / 3 • DAY ${cur.day}</p><h2>${cur.title}</h2><h3>English</h3><p>${cur.en}</p><h3>Tenglish</h3><p>${cur.te}</p><h3>Example</h3><p>${cur.exEn}</p><p>${cur.exTe}</p>${cur.points.map(p=>`<p>✅ ${p}</p>`).join("")}<button onclick="startQuiz('lesson')">Start Quiz - 5 Questions</button></div>`}
-function startQuiz(m){mode=m;qi=0;score=0;wrong=[];showQ()}
-function showQ(){done=false;let q=cur.quiz[qi];$("app").innerHTML=`<div class="card"><p class="small">${mode.toUpperCase()} QUIZ ${qi+1}/5 • SCORE ${score}</p><h3>${q.q}</h3>${q.o.map((o,i)=>`<button class="option" id="o${i}" onclick="ans(${i})">${o}</button>`).join("")}<div id="fb"></div></div>`}
-function ans(s){if(done)return;done=true;let q=cur.quiz[qi],ok=s===q.a;if(ok)score++;else wrong.push(q);q.o.forEach((o,i)=>{let b=$("o"+i);b.disabled=true;if(i===q.a)b.classList.add("correct");if(i===s&&!ok)b.classList.add("wrong")});$("fb").innerHTML=`<p><b>${ok?"✅ Correct!":"❌ Wrong"}</b></p><p>${q.w}</p><button onclick="nextQ()">${qi===4?"See Score":"Next Question"}</button>`}
-function nextQ(){qi++;qi<5?showQ():result()}
-function result(){let btn=mode==="revision"?`<button onclick="openLesson(${Math.min(day(),2)})">Continue to Today's Lesson →</button>`:score>=3?`<button onclick="complete()">Complete & Unlock Next</button>`:`<button onclick="openLesson(${cur.day})">Read Again</button>`;$("app").innerHTML=`<div class="card"><h2>Completed 🎉</h2><h3>Score: ${score}/5</h3>${wrong.length?wrong.map(q=>`<p><b>${q.q}</b><br>✅ ${q.o[q.a]}<br>${q.w}</p><hr>`).join(""):"<p>Anni correcte! 🔥</p>"}${btn}<br><br><button class="secondary" onclick="home()">Home</button></div>`}
-function complete(){let n=cur.day+1;if(n>day())localStorage.setItem("mmDay",n);home()}
-function notes(){$("app").innerHTML=`<div class="card"><h2>My Notes</h2><textarea id="nt">${localStorage.getItem("mmNotes")||""}</textarea><br><br><button onclick="localStorage.setItem('mmNotes',document.getElementById('nt').value);alert('Saved')">Save Notes</button></div>`}
-function profile(){$("app").innerHTML=`<div class="card"><h2>Profile</h2><p>Level: ${level()}</p><p>Current Day: ${day()}</p></div>`}
-home();
-</script>
-</body>
-</html>
+const day=()=>Number(localStorage.getItem("day")||1);
+const level=()=>localStorage.getItem("level")||"Basic";
+
+const lessons=[
+"Stock Market ante enti?",
+"Share ante enti?",
+"NSE mariyu BSE ante enti?",
+"Demat Account ante enti?",
+"Company share price enduku maruthundi?",
+"Investing vs Trading",
+"Mutual Funds ante enti?",
+"IPO ante enti?",
+"Profit mariyu Loss ela chudali?",
+"Good Company ela select cheyyali?"
+];
+
+function home(){
+let d=Math.min(day(),90);
+let percent=Math.round((d/90)*100);
+$("app").innerHTML=`
+<div class="card">
+<p class="small">MARKETMIND • 90 DAYS PROGRAM</p>
+<h2>3 Months. 1 Hour a Day.</h2>
+<p><b>Zero nunchi Stock Market ardham chesuko.</b></p>
+<p>Takkuva time lo kadu, correct time lo, effective ga nerchuko.</p>
+<h3>Your Journey</h3>
+<p>Day <b>${d} / 90</b> • Level: <b>${level()}</b></p>
+<div class="bar"><div class="fill" style="width:${percent}%"></div></div>
+<p class="small">${percent}% completed</p>
+<h3>Daily 1 Hour Plan</h3>
+<p>📰 5 mins - Market Briefing</p>
+<p>🔁 5 mins - Previous Class Recap</p>
+<p>📘 35 mins - Today's Lesson</p>
+<p>🎯 10 mins - Real Example / Practice</p>
+<p>✅ 5 mins - Quiz</p>
+<h3>3 Months Journey</h3>
+<p>
