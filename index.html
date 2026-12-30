@@ -1,93 +1,61 @@
-
-<DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>MarketMind</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#081421;color:#edf4fa}
-header{background:#10243b;padding:20px;text-align:center;border-bottom:1px solid #244158}
-header h1{margin:0;color:#36d399}
-header p{margin:7px 0 0;color:#9bbdcc}
-nav{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;padding:12px;background:#10243b}
-button{background:#16a870;color:white;border:0;padding:11px 16px;border-radius:8px;font-weight:bold;cursor:pointer}
-button:hover{background:#0d8b5d}
-.secondary{background:#263e52}
-main{max-width:850px;margin:auto;padding:20px}
-.card{background:#13283a;padding:18px;border-radius:12px;margin:15px 0;border:1px solid #244158}
-h2,h3{color:#42d992}
-p{line-height:1.7;color:#d7e6ec}
-.small{color:#9bb2c1;font-size:13px}
-select,textarea{width:100%;padding:12px;margin:10px 0;border-radius:8px;border:1px solid #30546a;background:#0b1c2a;color:white;font-size:15px}
-textarea{min-height:130px;resize:vertical}
+*{box-sizing:border-box}body{margin:0;font-family:Arial;background:#081421;color:#edf4fa}
+header,nav{background:#10243b;text-align:center;padding:16px}h1,h2,h3{color:#36d399}
+nav{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;padding-top:0}
+button{background:#16a870;color:#fff;border:0;padding:11px 15px;border-radius:8px;font-weight:bold}
+.secondary{background:#263e52}main{max-width:850px;margin:auto;padding:18px}
+.card{background:#13283a;padding:18px;border-radius:12px;border:1px solid #244158}
+p{line-height:1.7}.small{color:#9bb2c1;font-size:13px}
+.badge{background:#f59e0b;color:#111;padding:4px 9px;border-radius:20px;font-size:12px;font-weight:bold}
 .option{display:block;width:100%;text-align:left;margin:8px 0;background:#203e52}
-.option.correct{background:#14532d}
-.option.wrong{background:#7f1d1d}
-.option:disabled{opacity:.9}
+.correct{background:#14532d!important}.wrong{background:#7f1d1d!important}
+textarea{width:100%;height:130px;background:#0b1c2a;color:#fff;border-radius:8px;padding:12px}
 </style>
 </head>
 <body>
-<header>
-<h1>MarketMind</h1>
-<p>Learn. Practice. Understand. Improve.</p>
-</header>
-<nav>
-<button onclick="home()">Home</button>
-<button onclick="learn()">Learn</button>
-<button onclick="notes()">My Notes</button>
-<button onclick="profile()">Profile</button>
-</nav>
+<header><h1>MarketMind</h1><p>Learn. Practice. Understand. Improve.</p></header>
+<nav><button onclick="home()">Home</button><button onclick="learn()">Learn</button><button onclick="notes()">My Notes</button><button onclick="profile()">Profile</button></nav>
 <main id="app"></main>
-
 <script>
 const lessons=[
-{day:1,title:"Introduction to Stock Market",
-en:"The stock market is a place where shares of companies are bought and sold. Companies raise money from the public, and investors can become part owners.",
-te:"Stock market ante companies shares koni amme place. Company public nunchi money teesukuntundi, investors chinna owners avtారు.",
-exampleEn:"A company needing money to grow can sell shares to the public.",
-exampleTe:"Company grow avvalante public ki shares ammi money collect chestundi.",
-points:["It connects companies and investors","Prices change due to demand and supply","Investing has return and risk"],
-quiz:[
-{q:"What is the stock market?",options:["Place to buy and sell shares","A bank","A vegetable market","A government office"],answer:0,whyEn:"Shares are bought and sold in the stock market.",whyTe:"Shares konedi ammedi stock market lone."},
-{q:"Why do companies sell shares?",options:["To close company","To raise money for growth","To avoid customers","To stop work"],answer:1,whyEn:"Companies raise money to grow.",whyTe:"Grow avvadam kosam money collect chestayi."},
-{q:"True or False: Share prices never change.",options:["True","False"],answer:1,whyEn:"Demand and supply keep changing.",whyTe:"Demand supply maruthayi kabatti price maruthundi."},
-{q:"Many buyers, very few sellers. Price generally:",options:["Goes up","Becomes zero","Stays fixed","Always falls"],answer:0,whyEn:"High demand can push price up.",whyTe:"Konali anukune vallu ekkuva unte price perigochu."},
-{q:"Buying without understanding the company is:",options:["Good research","Risky","Guaranteed profit","No risk"],answer:1,whyEn:"Learning must come before investing.",whyTe:"Mundu nerchukovali, tarvata decide cheyyali."}
-]},
-{day:2,title:"What are Shares?",
-en:"A share is a small unit of ownership in a company. Owning shares means owning a small part of that company.",
-te:"Share ante company lo chinna ownership piece. Shares unte company lo neeku chinna bhagam undi.",
-exampleEn:"If a company has 1,000 shares and you buy 10, you own 1%.",
-exampleTe:"Company ki 1,000 shares unte, nuvvu 10 konnav ante neeku 1% ownership.",
-points:["Share means part ownership","Owners are called shareholders","Price can go up or down"],
-quiz:[
-{q:"What does a share represent?",options:["A bank loan","Small ownership in a company","Fixed salary","A product"],answer:1,whyEn:"A share is part ownership.",whyTe:"Share ante chinna ownership."},
-{q:"A person who owns shares is a:",options:["Customer","Shareholder","Manager","Seller"],answer:1,whyEn:"Share owners are shareholders.",whyTe:"Shares unna vadini shareholder antaru."},
-{q:"True or False: Share price always increases.",options:["True","False"],answer:1,whyEn:"Price can go up or down.",whyTe:"Price perigochu, taggochu."},
-{q:"Company has 2,000 shares. You own 20. Your ownership?",options:["10%","1%","20%","0.1%"],answer:1,whyEn:"20 / 2000 = 1%.",whyTe:"20 ni 2000 tho divide cheste 1%."},
-{q:"If company business grows well, share price may:",options:["Increase","Become zero","Stay fixed","Never react"],answer:0,whyEn:"Growth can increase value, but no guarantee.",whyTe:"Value perigochu, kani guarantee ledu."}
-]}
+{day:1,title:"Introduction to Stock Market",en:"The stock market is where shares of companies are bought and sold. Companies raise money and investors become part owners.",te:"Stock market ante companies shares koni amme place. Investors chinna owners avtారు.",exEn:"A company can sell shares to raise money for growth.",exTe:"Company grow avvalante shares ammi money collect chestundi.",points:["Connects companies and investors","Price changes by demand and supply","Investing has return and risk"],quiz:[
+{q:"What is the stock market?",o:["Place to buy and sell shares","Bank","Vegetable market","Office"],a:0,w:"Shares are bought and sold here. / Shares ikkade kontaru, ammutaru."},
+{q:"Why do companies sell shares?",o:["To close","To raise money","To avoid customers","To stop work"],a:1,w:"To raise money for growth. / Grow avvadam kosam."},
+{q:"True or False: Prices never change.",o:["True","False"],a:1,w:"Demand and supply change. / Demand supply maruthayi."},
+{q:"Many buyers, few sellers. Price may:",o:["Go up","Become zero","Stay fixed","Always fall"],a:0,w:"High demand can push price up."},
+{q:"Buying without understanding is:",o:["Research","Risky","Guaranteed profit","No risk"],a:1,w:"Learn first. / Mundu nerchukovali."}]},
+{day:2,title:"What are Shares?",en:"A share is a small unit of ownership in a company.",te:"Share ante company lo chinna ownership piece.",exEn:"1000 shares total, you buy 10 = 1% ownership.",exTe:"1000 shares lo 10 konnav ante 1% ownership.",points:["Share means part ownership","Owners are shareholders","Price can go up or down"],quiz:[
+{q:"A share represents:",o:["Loan","Small ownership","Salary","Product"],a:1,w:"Share is part ownership."},
+{q:"Share owner is called:",o:["Customer","Shareholder","Manager","Seller"],a:1,w:"Shareholder antaru."},
+{q:"True or False: Price always increases.",o:["True","False"],a:1,w:"Price can go up or down."},
+{q:"2000 shares, you own 20 =",o:["10%","1%","20%","0.1%"],a:1,w:"20/2000 = 1%"},
+{q:"Company grows well, price may:",o:["Increase","Become zero","Stay fixed","Never react"],a:0,w:"May increase, no guarantee."}]}
 ];
-let currentLesson=null,quizIndex=0,score=0,answered=false,wrongAnswers=[];
-function getDay(){return parseInt(localStorage.getItem("mmDay")||"1")}
-function getLevel(){return localStorage.getItem("mmLevel")||"Basic"}
-function home(){document.getElementById("app").innerHTML=`<div class="card"><h2>Welcome to MarketMind</h2><p>Level: <b>${getLevel()}</b></p><p>Next Lesson: <b>Day ${Math.min(getDay(),2)}</b></p><h3>Select Level</h3><button onclick="saveLevel('Basic')">Basic</button> <button onclick="saveLevel('Medium')">Medium</button> <button onclick="saveLevel('Advanced')">Advanced</button><br><br><button class="secondary" onclick="learn()">Start Learning</button></div>`}
-function saveLevel(l){localStorage.setItem("mmLevel",l);home()}
-function learn(){let u=getDay(),h=`<div class="card"><h2>Your Lessons</h2>`;lessons.forEach(l=>{let locked=l.day>u;h+=`<button class="option" ${locked?"disabled":""} onclick="openLesson(${l.day})">${locked?"🔒":"📘"} Day ${l.day}: ${l.title}</button>`});h+=`<p class="small">Lesson complete cheste next day unlock avtundi.</p></div>`;document.getElementById("app").innerHTML=h}
-function openLesson(day){currentLesson=lessons.find(l=>l.day===day);let l=currentLesson;document.getElementById("app").innerHTML=`<div class="card"><p class="small">DAY ${l.day}</p><h2>${l.title}</h2><h3>English Explanation</h3><p>${l.en}</p><h3>Tenglish Explanation</h3><p>${l.te}</p><h3>Example - English</h3><p>${l.exampleEn}</p><h3>Example - Tenglish</h3><p>${l.exampleTe}</p><h3>Important Points</h3>${l.points.map(p=>`<p>✅ ${p}</p>`).join("")}<button onclick="startQuiz()">Start Quiz - 5 Questions</button></div>`}
-function startQuiz(){quizIndex=0;score=0;wrongAnswers=[];showQuestion()}
-function showQuestion(){answered=false;let i=currentLesson.quiz[quizIndex];document.getElementById("app").innerHTML=`<div class="card"><p class="small">QUESTION ${quizIndex+1} / 5 &nbsp; | &nbsp; SCORE: ${score}</p><h3>${i.q}</h3>${i.options.map((o,x)=>`<button class="option" id="opt${x}" onclick="answer(${x})">${o}</button>`).join("")}<div id="feedback"></div></div>`}
-function answer(s){if(answered)return;answered=true;let i=currentLesson.quiz[quizIndex],ok=s===i.answer;if(ok)score++;else wrongAnswers.push({q:i.q,your:i.options[s],correct:i.options[i.answer],whyEn:i.whyEn,whyTe:i.whyTe});i.options.forEach((o,x)=>{let b=document.getElementById("opt"+x);b.disabled=true;if(x===i.answer)b.classList.add("correct");if(x===s&&!ok)b.classList.add("wrong")});document.getElementById("feedback").innerHTML=`<p><b>${ok?"✅ Correct!":"❌ Wrong Answer"}</b></p><p><b>English:</b> ${i.whyEn}</p><p><b>Tenglish:</b> ${i.whyTe}</p><button onclick="nextQuestion()">${quizIndex===4?"See Final Score":"Next Question"}</button>`}
-function nextQuestion(){quizIndex++;quizIndex<5?showQuestion():showResult()}
-function showResult(){let passed=score>=3;document.getElementById("app").innerHTML=`<div class="card"><h2>Quiz Completed 🎉</h2><h3>Score: ${score} / 5</h3><p>${passed?"Super bro! Next lesson unlock cheyyochu.":"Parledu bro, 3 marks vaste next lesson unlock avtundi. Malli try chey."}</p>${wrongAnswers.length?`<h3>Wrong Answers Review</h3>`+wrongAnswers.map(w=>`<p><b>${w.q}</b><br>❌ Your answer: ${w.your}<br>✅ Correct: ${w.correct}<br>${w.whyEn}<br>${w.whyTe}</p><hr>`).join(""):`<p>Anni correcte! 🔥</p>`}${passed?`<button onclick="completeLesson()">Complete Lesson & Unlock Next</button>`:`<button onclick="openLesson(${currentLesson.day})">Read Lesson Again</button>`}<br><br><button class="secondary" onclick="learn()">Back to Lessons</button></div>`}
-function completeLesson(){let n=currentLesson.day+1;if(n>getDay())localStorage.setItem("mmDay",n);learn()}
-function notes(){document.getElementById("app").innerHTML=`<div class="card"><h2>My Notes</h2><textarea id="noteText">${localStorage.getItem("mmNotes")||""}</textarea><button onclick="saveNotes()">Save Notes</button><p id="msg"></p></div>`}
-function saveNotes(){localStorage.setItem("mmNotes",document.getElementById("noteText").value);document.getElementById("msg").innerText="✅ Notes saved"}
-function profile(){document.getElementById("app").innerHTML=`<div class="card"><h2>Profile</h2><p>Level: ${getLevel()}</p><p>Current Day: ${getDay()}</p><p>Lessons Completed: ${Math.min(getDay()-1,2)}</p></div>`}
+let cur=null,qi=0,score=0,done=false,wrong=[],mode="lesson";
+const $=id=>document.getElementById(id);
+const day=()=>parseInt(localStorage.getItem("mmDay")||"1");
+const level=()=>localStorage.getItem("mmLevel")||"Basic";
+function home(){$("app").innerHTML=`<div class="card"><h2>Welcome to MarketMind</h2><p>Level: <b>${level()}</b></p><p>Today's Lesson: <b>Day ${Math.min(day(),2)}</b></p><button onclick="briefing()">▶ Start Today's Learning</button><p class="small">Market Briefing → Previous Recap → Today's Lesson</p><h3>Select Level</h3><button onclick="setLevel('Basic')">Basic</button> <button onclick="setLevel('Medium')">Medium</button> <button onclick="setLevel('Advanced')">Advanced</button></div>`}
+function setLevel(l){localStorage.setItem("mmLevel",l);home()}
+function briefing(){$("app").innerHTML=`<div class="card"><span class="badge">DEMO DATA - NOT REAL</span><p class="small">STEP 1 / 3 • 5 MINUTES</p><h2>📰 Daily Market Briefing</h2><h3>🇮🇳 Indian Markets</h3><p><b>Nifty 50:</b> Demo example.</p><p><b>Sensex:</b> Demo example.</p><h3>🌍 Global Markets</h3><p>US and Asian markets can affect India.</p><h3>🤔 Beginner ga ardham chesukovali</h3><p>English: One day movement does not decide long-term value.</p><p>Tenglish: Okka roju perigindi ani manchi company kadu, padindi ani chedda company kadu.</p><button onclick="recap()">Next: Previous Class Recap →</button></div>`}
+function recap(){if(day()<=1){$("app").innerHTML=`<div class="card"><p class="small">STEP 2 / 3</p><h2>Previous Class Recap</h2><p>Previous class ledu bro, recap skip.</p><button onclick="openLesson(1)">Start Day 1 →</button></div>`;return}cur=lessons[Math.min(day()-1,2)-1];$("app").innerHTML=`<div class="card"><p class="small">STEP 2 / 3</p><h2>🔁 Previous Class Recap</h2><h3>Day ${cur.day}: ${cur.title}</h3><p>${cur.te}</p>${cur.points.map(p=>`<p>✅ ${p}</p>`).join("")}<button onclick="startQuiz('revision')">Start 5 Revision Questions</button></div>`}
+function learn(){let h=`<div class="card"><h2>Your Lessons</h2>`;lessons.forEach(l=>{let lock=l.day>day();h+=`<button class="option" ${lock?"disabled":""} onclick="openLesson(${l.day})">${lock?"🔒":"📘"} Day ${l.day}: ${l.title}</button>`});$("app").innerHTML=h+"</div>"}
+function openLesson(d){mode="lesson";cur=lessons[d-1];$("app").innerHTML=`<div class="card"><p class="small">STEP 3 / 3 • DAY ${cur.day}</p><h2>${cur.title}</h2><h3>English</h3><p>${cur.en}</p><h3>Tenglish</h3><p>${cur.te}</p><h3>Example</h3><p>${cur.exEn}</p><p>${cur.exTe}</p>${cur.points.map(p=>`<p>✅ ${p}</p>`).join("")}<button onclick="startQuiz('lesson')">Start Quiz - 5 Questions</button></div>`}
+function startQuiz(m){mode=m;qi=0;score=0;wrong=[];showQ()}
+function showQ(){done=false;let q=cur.quiz[qi];$("app").innerHTML=`<div class="card"><p class="small">${mode.toUpperCase()} QUIZ ${qi+1}/5 • SCORE ${score}</p><h3>${q.q}</h3>${q.o.map((o,i)=>`<button class="option" id="o${i}" onclick="ans(${i})">${o}</button>`).join("")}<div id="fb"></div></div>`}
+function ans(s){if(done)return;done=true;let q=cur.quiz[qi],ok=s===q.a;if(ok)score++;else wrong.push(q);q.o.forEach((o,i)=>{let b=$("o"+i);b.disabled=true;if(i===q.a)b.classList.add("correct");if(i===s&&!ok)b.classList.add("wrong")});$("fb").innerHTML=`<p><b>${ok?"✅ Correct!":"❌ Wrong"}</b></p><p>${q.w}</p><button onclick="nextQ()">${qi===4?"See Score":"Next Question"}</button>`}
+function nextQ(){qi++;qi<5?showQ():result()}
+function result(){let btn=mode==="revision"?`<button onclick="openLesson(${Math.min(day(),2)})">Continue to Today's Lesson →</button>`:score>=3?`<button onclick="complete()">Complete & Unlock Next</button>`:`<button onclick="openLesson(${cur.day})">Read Again</button>`;$("app").innerHTML=`<div class="card"><h2>Completed 🎉</h2><h3>Score: ${score}/5</h3>${wrong.length?wrong.map(q=>`<p><b>${q.q}</b><br>✅ ${q.o[q.a]}<br>${q.w}</p><hr>`).join(""):"<p>Anni correcte! 🔥</p>"}${btn}<br><br><button class="secondary" onclick="home()">Home</button></div>`}
+function complete(){let n=cur.day+1;if(n>day())localStorage.setItem("mmDay",n);home()}
+function notes(){$("app").innerHTML=`<div class="card"><h2>My Notes</h2><textarea id="nt">${localStorage.getItem("mmNotes")||""}</textarea><br><br><button onclick="localStorage.setItem('mmNotes',document.getElementById('nt').value);alert('Saved')">Save Notes</button></div>`}
+function profile(){$("app").innerHTML=`<div class="card"><h2>Profile</h2><p>Level: ${level()}</p><p>Current Day: ${day()}</p></div>`}
 home();
 </script>
 </body>
 </html>
- 
