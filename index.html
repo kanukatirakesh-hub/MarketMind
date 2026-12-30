@@ -77,4 +77,144 @@ $("app").innerHTML=`
 <p>🎯 10 mins - Real Example / Practice</p>
 <p>✅ 5 mins - Quiz</p>
 <h3>3 Months Journey</h3>
-<p>
+<p><b>Month 1:</b> Foundation</p>
+<p><b>Month 2:</b> Understanding Companies</p>
+<p><b>Month 3:</b> Real Practice</p>
+<button onclick="briefing()">▶ Start Today's 1 Hour</button>
+<h3>Select Level</h3>
+<button onclick="setLevel('Basic')">Basic</button>
+<button class="secondary" onclick="setLevel('Medium')">Medium</button>
+<button class="secondary" onclick="setLevel('Advanced')">Advanced</button>
+</div>`;
+}
+
+function setLevel(l){
+localStorage.setItem("level",l);
+alert("Level set ayindi: "+l);
+home();
+}
+
+function briefing(){
+$("app").innerHTML=`
+<div class="card">
+<p class="small">STEP 1 • 5 MINS • SAMPLE / DEMO DATA</p>
+<h2>📰 Daily Market Briefing</h2>
+<h3>🇮🇳 Indian Market</h3>
+<p><b>Nifty 50:</b> Demo data</p>
+<p><b>Sensex:</b> Demo data</p>
+<p>Market periginda, padinda, enduku jarigindo ikkada simple ga cheptham.</p>
+<h3>🌍 Global Market</h3>
+<p>US market, oil, gold lanti important vishayalu ikkada untayi.</p>
+<p class="small">Note: Idhi demo data. Real data tarvata connect chestam.</p>
+<button onclick="recap()">Next: Previous Class Recap →</button>
+</div>`;
+}
+
+function recap(){
+if(day()===1){
+$("app").innerHTML=`
+<div class="card">
+<h2>🔁 Previous Class Recap</h2>
+<p>Idhi nee Day 1 bro. Previous class ledu.</p>
+<button onclick="lesson()">Start Day 1 Lesson →</button>
+</div>`;
+return;
+}
+let prev=lessons[(day()-2)%lessons.length];
+$("app").innerHTML=`
+<div class="card">
+<p class="small">STEP 2 • 5 MINS</p>
+<h2>🔁 Previous Class Recap</h2>
+<p>Ninna manam nerchukunnadi:</p>
+<h3>${prev}</h3>
+<p>Main points okkasari gurthu chesuko.</p>
+<button onclick="quiz()">Start Revision Quiz →</button>
+</div>`;
+}
+
+function quiz(){
+$("app").innerHTML=`
+<div class="card">
+<h2>✅ Revision Quiz</h2>
+<p><b>Question:</b> Share ante enti?</p>
+<button onclick="answer(false)">A. Bank loan</button>
+<button onclick="answer(true)">B. Company lo chinna ownership</button>
+<button onclick="answer(false)">C. Government tax</button>
+<p id="result"></p>
+</div>`;
+}
+
+function answer(correct){
+$("result").innerHTML=correct?
+"✅ Correct bro! Super.<br><br><button onclick='lesson()'>Next: Today's Lesson →</button>":
+"❌ Wrong bro. Correct answer: Company lo chinna ownership.<br><br><button onclick='lesson()'>Next: Today's Lesson →</button>";
+}
+
+function lesson(){
+let title=lessons[(day()-1)%lessons.length];
+$("app").innerHTML=`
+<div class="card">
+<p class="small">STEP 3 • 35 MINS • DAY ${day()} • ${level()}</p>
+<h2>📘 ${title}</h2>
+<p>Ee lesson lo manam ee topic ni zero nunchi, simple Tenglish lo, real example tho nerchukuntam.</p>
+<p><b>Example:</b> Oka company ni 100 chinna parts ga divide chesthe, okko part ni share antam.</p>
+<p>Share konnav ante, aa company lo neeku chinna ownership vachinatte.</p>
+<button onclick="completeDay()">✅ Lesson Complete</button>
+<button class="secondary" onclick="notes()">📝 My Notes</button>
+</div>`;
+}
+
+function completeDay(){
+localStorage.setItem("day",day()+1);
+alert("Super bro! Day complete ayindi.");
+home();
+}
+
+function notes(){
+$("app").innerHTML=`
+<div class="card">
+<h2>📝 My Notes</h2>
+<textarea id="note" rows="8" placeholder="Nee notes ikkada rayi...">${localStorage.getItem("notes")||""}</textarea>
+<button onclick="saveNotes()">Save Notes</button>
+</div>`;
+}
+
+function saveNotes(){
+localStorage.setItem("notes",$("note").value);
+alert("Notes save ayyayi bro!");
+}
+
+function practice(){
+let money=Number(localStorage.getItem("practiceMoney")||100000);
+$("app").innerHTML=`
+<div class="card">
+<h2>🎯 Practice Arena</h2>
+<p>Virtual Money: <b>₹${money.toLocaleString("en-IN")}</b></p>
+<p class="small">Idhi real money kadu. Practice kosame.</p>
+<input id="company" placeholder="Company name, example: TCS">
+<input id="amount" type="number" placeholder="Amount, example: 10000">
+<button onclick="buyPractice()">Practice Buy</button>
+<button class="secondary" onclick="resetPractice()">Reset ₹1,00,000</button>
+<p id="practiceResult"></p>
+</div>`;
+}
+
+function buyPractice(){
+let money=Number(localStorage.getItem("practiceMoney")||100000);
+let amount=Number($("amount").value);
+let company=$("company").value;
+if(!company||amount<=0){alert("Company mariyu amount enter chey bro");return;}
+if(amount>money){alert("Antha virtual money ledu bro");return;}
+localStorage.setItem("practiceMoney",money-amount);
+$("practiceResult").innerHTML="✅ Practice ga <b>"+company+"</b> lo ₹"+amount.toLocaleString("en-IN")+" invest chesav.";
+}
+
+function resetPractice(){
+localStorage.setItem("practiceMoney",100000);
+practice();
+}
+
+home();
+</script>
+</body>
+</html>ko
