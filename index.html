@@ -3,142 +3,199 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#071522">
 <title>MarketMind</title>
-
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{
- background:#071522;color:#fff;
- font-family:Arial,sans-serif;
- min-height:100vh;padding-bottom:85px
-}
-header{
- display:flex;justify-content:space-between;
- align-items:center;padding:22px 18px
-}
-.logo{font-size:27px;font-weight:800}
-.green{color:#00e68a}
-.tagline{font-size:10px;color:#91a5b5;margin-top:5px}
-.avatar{
- background:#103b35;border:1px solid #00e68a;
- border-radius:50%;padding:12px;color:#00e68a
-}
-.welcome{padding:20px}
-.small{color:#00e68a;font-size:11px;letter-spacing:2px}
-h1{font-size:27px;margin:12px 0}
-.muted{color:#9aabba;font-size:13px;line-height:1.6}
-.card{
- background:#10283a;border:1px solid #1d4556;
- border-radius:17px;padding:18px;margin:12px 18px
-}
-.progressline{
- height:8px;background:#294354;
- border-radius:10px;margin-top:17px;overflow:hidden
-}
-.progressfill{width:0;height:100%;background:#00e68a}
-.section{font-size:18px;margin:27px 18px 12px}
-.brief{
- display:flex;align-items:center;gap:13px
-}
-.icon{font-size:27px}
-.grid{
- display:grid;grid-template-columns:1fr 1fr;
- gap:12px;margin:12px 18px
-}
-.tile{
- background:#10283a;border:1px solid #1d4556;
- border-radius:16px;padding:18px 12px;
- min-height:115px;cursor:pointer
-}
-.tile:active{background:#164638}
-.tile h3{font-size:15px;margin:10px 0 5px}
-.tile p{font-size:11px;color:#9aabba}
-nav{
- position:fixed;bottom:0;left:0;right:0;
- background:#0b1c2b;border-top:1px solid #234052;
- display:flex;justify-content:space-around;
- padding:13px 5px;
-}
-nav button{
- background:none;border:0;color:#91a5b5;
- font-size:12px;cursor:pointer
-}
-nav span{display:block;font-size:20px;margin-bottom:5px}
-button.active{color:#00e68a}
-footer{text-align:center;padding:25px;color:#00e68a;font-size:11px}
+*{box-sizing:border-box}
+body{margin:0;background:#071522;color:white;font-family:Arial,sans-serif;padding-bottom:85px}
+header{padding:22px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:27px;font-weight:bold}.green{color:#00e68a}
+.muted{color:#9aabba;line-height:1.6;font-size:14px}
+main{padding:12px 18px}
+.card{background:#10283a;border:1px solid #244758;border-radius:17px;padding:18px;margin:14px 0}
+h1{font-size:26px}h2{font-size:20px}h3{font-size:16px}
+button,select{font-size:14px;border-radius:10px;padding:12px;border:0;cursor:pointer}
+.primary{background:#00e68a;color:#071522;font-weight:bold;width:100%;margin-top:14px}
+.secondary{background:#1c3c4e;color:white;margin:5px}
+.option{display:block;width:100%;text-align:left;margin:9px 0;background:#19394b;color:white;border:1px solid #345367}
+.option.selected{border:2px solid #00e68a}
+.progress{height:8px;background:#294354;border-radius:10px;margin:12px 0}
+.bar{height:100%;background:#00e68a;border-radius:10px;width:0}
+nav{position:fixed;bottom:0;left:0;right:0;background:#0b1c2b;border-top:1px solid #244758;display:flex;justify-content:space-around;padding:12px 0}
+nav button{background:none;color:#9aabba;padding:5px;font-size:11px}
+nav button span{display:block;font-size:19px;margin-bottom:5px}
+.active{color:#00e68a}
+.hidden{display:none}
+.question{padding:12px;background:#19394b;border-radius:12px;margin:12px 0}
 </style>
 </head>
-
 <body>
+
 <header>
  <div>
   <div class="logo">Market<span class="green">Mind</span></div>
-  <div class="tagline">Learn. Practice. Understand. Improve.</div>
+  <div class="muted" style="font-size:11px">Learn. Practice. Understand. Improve.</div>
  </div>
- <div class="avatar">MM</div>
+ <div class="green">● LEARN</div>
 </header>
 
-<main>
- <section class="welcome">
-  <div class="small">YOUR LEARNING JOURNEY</div>
-  <h1>Welcome Learner! 👋</h1>
-  <p class="muted">Build your stock market knowledge one lesson at a time.</p>
- </section>
-
- <section class="card">
-  <div class="small">YOUR PROGRESS</div>
-  <h2 style="margin-top:12px">Day 01</h2>
-  <p class="muted" style="margin-top:7px">Stock Market Basics</p>
-  <div class="progressline"><div class="progressfill"></div></div>
-  <p class="muted" style="margin-top:10px">Your journey starts here · 0% completed</p>
- </section>
-
- <h2 class="section">Today's Market 🌍</h2>
- <section class="card brief">
-  <div class="icon">📊</div>
-  <div>
-   <h3>Daily Market Briefing</h3>
-   <p class="muted">India + Global market updates and explanations.</p>
-  </div>
- </section>
-
- <h2 class="section">Your Learning Space</h2>
- <section class="grid">
-  <div class="tile" onclick="showSection('Learn')">
-   <div class="icon">📚</div>
-   <h3>Learn</h3><p>Daily lessons</p>
-  </div>
-  <div class="tile" onclick="showSection('My Notes')">
-   <div class="icon">📝</div>
-   <h3>My Notes</h3><p>Save your understanding</p>
-  </div>
-  <div class="tile" onclick="showSection('Practice')">
-   <div class="icon">📈</div>
-   <h3>Practice Arena</h3><p>Virtual practice</p>
-  </div>
-  <div class="tile" onclick="showSection('Dashboard')">
-   <div class="icon">🏆</div>
-   <h3>Dashboard</h3><p>Track your progress</p>
-  </div>
- </section>
-
- <footer>LEARN • PRACTICE • UNDERSTAND • IMPROVE</footer>
-</main>
+<main id="app"></main>
 
 <nav>
- <button class="active" onclick="showSection('Home')"><span>⌂</span>Home</button>
- <button onclick="showSection('Learn')"><span>📚</span>Learn</button>
- <button onclick="showSection('Practice')"><span>📈</span>Practice</button>
- <button onclick="showSection('My Notes')"><span>📝</span>Notes</button>
- <button onclick="showSection('Profile')"><span>👤</span>Profile</button>
+ <button onclick="home()"><span>⌂</span>Home</button>
+ <button onclick="learn()"><span>📚</span>Learn</button>
+ <button onclick="practice()"><span>📈</span>Practice</button>
+ <button onclick="notes()"><span>📝</span>Notes</button>
+ <button onclick="profile()"><span>👤</span>Profile</button>
 </nav>
 
 <script>
-function showSection(name){
- alert(name + " section will be developed in the next stage.");
+const app=document.getElementById("app");
+
+const lessons=[
+{
+title:"Introduction to Stock Market",
+basic:"A stock market is a place where people can buy and sell shares of companies. Companies use the stock market to raise money for their business.",
+medium:"The stock market is a regulated marketplace where company shares are issued and traded. It connects companies seeking capital with investors.",
+advanced:"A stock market is a financial marketplace that facilitates primary issuance and secondary trading of equity securities under regulatory and exchange mechanisms.",
+example:"Imagine a company needs money to expand its business. It can offer shares to the public. Each share represents a small ownership portion of that company.",
+question:"What does a share represent?",
+answers:["A loan from a bank","A small ownership portion of a company","A government tax"],
+correct:1
+},
+{
+title:"What are Shares?",
+basic:"A share is a small unit of ownership in a company. When someone owns a share, they own a tiny part of that company.",
+medium:"Shares represent units of equity ownership. Shareholders may receive dividends and benefit from changes in the share price, but returns are not guaranteed.",
+advanced:"Equity shares represent proportional ownership claims in a corporation, with rights and risks defined by the company's structure and applicable regulations.",
+example:"If a company has 1,000 shares and you own 10 shares, you own 1% of its shares.",
+question:"If you own company shares, what do you own?",
+answers:["Part of the company","The entire company","A guaranteed profit"],
+correct:0
 }
+];
+
+function getDay(){return Number(localStorage.getItem("mmDay")||1)}
+function getLevel(){return localStorage.getItem("mmLevel")||"Basic"}
+function setPage(html){app.innerHTML=html}
+
+function home(){
+let day=getDay();
+setPage(`
+<div class="muted">YOUR LEARNING JOURNEY</div>
+<h1>Welcome Learner! 👋</h1>
+<p class="muted">Build your stock market knowledge one lesson at a time.</p>
+<div class="card">
+<div class="green">YOUR PROGRESS</div>
+<h1>Day ${String(day).padStart(2,"0")}</h1>
+<p class="muted">${day<=2?lessons[day-1].title:"More lessons coming soon"}</p>
+<div class="progress"><div class="bar" style="width:${Math.min((day-1)*50,100)}%"></div></div>
+<p class="muted">${day-1} of 2 demo lessons completed</p>
+<button class="primary" onclick="learn()">Continue Learning</button>
+</div>
+<div class="card">
+<h3>🌍 Daily Market Briefing</h3>
+<p class="muted">India and global market explanations will be added in a later phase.</p>
+</div>
+<div class="card">
+<h3>Your Learning Space</h3>
+<p class="muted">Learn • Practice • My Notes • Profile</p>
+</div>`);
+}
+
+function learn(){
+let day=getDay();
+setPage(`
+<div class="green">LEARNING CENTRE</div>
+<h1>Your Learning Path</h1>
+<p class="muted">Choose your learning level. Your lessons remain in the same sequence.</p>
+<div class="card">
+<h3>Choose your level</h3>
+<select id="level" onchange="saveLevel()">
+<option ${getLevel()==="Basic"?"selected":""}>Basic</option>
+<option ${getLevel()==="Medium"?"selected":""}>Medium</option>
+<option ${getLevel()==="Advanced"?"selected":""}>Advanced</option>
+</select>
+</div>
+<div class="card">
+<div class="green">YOUR NEXT LESSON</div>
+<h2>Day ${String(day).padStart(2,"0")}</h2>
+<h3>${day<=2?lessons[day-1].title:"Demo lessons completed 🎉"}</h3>
+<p class="muted">${day<=2?"Continue your learning journey.":"You completed the two demo lessons. More lessons will be added."}</p>
+${day<=2?'<button class="primary" onclick="openLesson()">Start Lesson</button>':''}
+</div>
+<div class="card">
+<h3>Learning sequence</h3>
+<p class="muted">Day 01 · Introduction to Stock Market</p>
+<p class="muted">Day 02 · What are Shares?</p>
+</div>`);
+}
+
+function saveLevel(){
+localStorage.setItem("mmLevel",document.getElementById("level").value);
+}
+
+function openLesson(){
+let day=getDay();
+if(day>2)return;
+let l=lessons[day-1];
+let level=getLevel();
+let explanation=l[level.toLowerCase()];
+setPage(`
+<div class="green">DAY ${String(day).padStart(2,"0")} · ${level.toUpperCase()}</div>
+<h1>${l.title}</h1>
+<div class="card">
+<h3>📖 Lesson</h3>
+<p class="muted">${explanation}</p>
+</div>
+<div class="card">
+<h3>💡 Real-life example</h3>
+<p class="muted">${l.example}</p>
+</div>
+<div class="card">
+<h3>🧠 Check your understanding</h3>
+<p>${l.question}</p>
+${l.answers.map((a,i)=>`<button class="option" onclick="answer(${i},${l.correct})">${a}</button>`).join("")}
+<p id="feedback" class="muted"></p>
+</div>
+<button class="primary" onclick="completeLesson()">Complete Lesson</button>
+<p class="muted">Complete the lesson to unlock your next task.</p>
+`);
+}
+
+function answer(choice,correct){
+document.getElementById("feedback").innerText=
+choice===correct?"Correct! Well done.":"Not quite. Think about the lesson and try again.";
+}
+
+function completeLesson(){
+let day=getDay();
+if(day<=2){
+localStorage.setItem("mmDay",day+1);
+}
+alert("Lesson completed! Your progress has been saved on this browser.");
+learn();
+}
+
+function practice(){
+setPage(`<h1>Practice Arena 📈</h1><div class="card"><h3>Virtual learning practice</h3><p class="muted">Educational market simulations using fictional assets will be added in the next phase. No real-money trading.</p></div>`);
+}
+
+function notes(){
+setPage(`<h1>My Notes 📝</h1><p class="muted">Write what you understood from your lessons.</p><textarea id="myNote" style="width:100%;height:180px;background:#10283a;color:white;border:1px solid #345367;border-radius:12px;padding:14px" placeholder="Write your learning notes here...">${localStorage.getItem("mmNotes")||""}</textarea><button class="primary" onclick="saveNotes()">Save My Notes</button>`);
+}
+
+function saveNotes(){
+localStorage.setItem("mmNotes",document.getElementById("myNote").value);
+alert("Notes saved on this browser!");
+}
+
+function profile(){
+setPage(`<h1>My Profile 👤</h1><div class="card"><h3>Learning level</h3><p class="muted">${getLevel()}</p><h3>Next lesson</h3><p class="muted">Day ${String(getDay()).padStart(2,"0")}</p></div><p class="muted">Your progress is currently stored on this browser. Account-based syncing will be added later.</p>`);
+}
+
+home();
 </script>
 </body>
 </html>
