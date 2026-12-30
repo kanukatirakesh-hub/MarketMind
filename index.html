@@ -1,0 +1,144 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#071522">
+<title>MarketMind</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+ background:#071522;color:#fff;
+ font-family:Arial,sans-serif;
+ min-height:100vh;padding-bottom:85px
+}
+header{
+ display:flex;justify-content:space-between;
+ align-items:center;padding:22px 18px
+}
+.logo{font-size:27px;font-weight:800}
+.green{color:#00e68a}
+.tagline{font-size:10px;color:#91a5b5;margin-top:5px}
+.avatar{
+ background:#103b35;border:1px solid #00e68a;
+ border-radius:50%;padding:12px;color:#00e68a
+}
+.welcome{padding:20px}
+.small{color:#00e68a;font-size:11px;letter-spacing:2px}
+h1{font-size:27px;margin:12px 0}
+.muted{color:#9aabba;font-size:13px;line-height:1.6}
+.card{
+ background:#10283a;border:1px solid #1d4556;
+ border-radius:17px;padding:18px;margin:12px 18px
+}
+.progressline{
+ height:8px;background:#294354;
+ border-radius:10px;margin-top:17px;overflow:hidden
+}
+.progressfill{width:0;height:100%;background:#00e68a}
+.section{font-size:18px;margin:27px 18px 12px}
+.brief{
+ display:flex;align-items:center;gap:13px
+}
+.icon{font-size:27px}
+.grid{
+ display:grid;grid-template-columns:1fr 1fr;
+ gap:12px;margin:12px 18px
+}
+.tile{
+ background:#10283a;border:1px solid #1d4556;
+ border-radius:16px;padding:18px 12px;
+ min-height:115px;cursor:pointer
+}
+.tile:active{background:#164638}
+.tile h3{font-size:15px;margin:10px 0 5px}
+.tile p{font-size:11px;color:#9aabba}
+nav{
+ position:fixed;bottom:0;left:0;right:0;
+ background:#0b1c2b;border-top:1px solid #234052;
+ display:flex;justify-content:space-around;
+ padding:13px 5px;
+}
+nav button{
+ background:none;border:0;color:#91a5b5;
+ font-size:12px;cursor:pointer
+}
+nav span{display:block;font-size:20px;margin-bottom:5px}
+button.active{color:#00e68a}
+footer{text-align:center;padding:25px;color:#00e68a;font-size:11px}
+</style>
+</head>
+
+<body>
+<header>
+ <div>
+  <div class="logo">Market<span class="green">Mind</span></div>
+  <div class="tagline">Learn. Practice. Understand. Improve.</div>
+ </div>
+ <div class="avatar">MM</div>
+</header>
+
+<main>
+ <section class="welcome">
+  <div class="small">YOUR LEARNING JOURNEY</div>
+  <h1>Welcome Learner! 👋</h1>
+  <p class="muted">Build your stock market knowledge one lesson at a time.</p>
+ </section>
+
+ <section class="card">
+  <div class="small">YOUR PROGRESS</div>
+  <h2 style="margin-top:12px">Day 01</h2>
+  <p class="muted" style="margin-top:7px">Stock Market Basics</p>
+  <div class="progressline"><div class="progressfill"></div></div>
+  <p class="muted" style="margin-top:10px">Your journey starts here · 0% completed</p>
+ </section>
+
+ <h2 class="section">Today's Market 🌍</h2>
+ <section class="card brief">
+  <div class="icon">📊</div>
+  <div>
+   <h3>Daily Market Briefing</h3>
+   <p class="muted">India + Global market updates and explanations.</p>
+  </div>
+ </section>
+
+ <h2 class="section">Your Learning Space</h2>
+ <section class="grid">
+  <div class="tile" onclick="showSection('Learn')">
+   <div class="icon">📚</div>
+   <h3>Learn</h3><p>Daily lessons</p>
+  </div>
+  <div class="tile" onclick="showSection('My Notes')">
+   <div class="icon">📝</div>
+   <h3>My Notes</h3><p>Save your understanding</p>
+  </div>
+  <div class="tile" onclick="showSection('Practice')">
+   <div class="icon">📈</div>
+   <h3>Practice Arena</h3><p>Virtual practice</p>
+  </div>
+  <div class="tile" onclick="showSection('Dashboard')">
+   <div class="icon">🏆</div>
+   <h3>Dashboard</h3><p>Track your progress</p>
+  </div>
+ </section>
+
+ <footer>LEARN • PRACTICE • UNDERSTAND • IMPROVE</footer>
+</main>
+
+<nav>
+ <button class="active" onclick="showSection('Home')"><span>⌂</span>Home</button>
+ <button onclick="showSection('Learn')"><span>📚</span>Learn</button>
+ <button onclick="showSection('Practice')"><span>📈</span>Practice</button>
+ <button onclick="showSection('My Notes')"><span>📝</span>Notes</button>
+ <button onclick="showSection('Profile')"><span>👤</span>Profile</button>
+</nav>
+
+<script>
+function showSection(name){
+ alert(name + " section will be developed in the next stage.");
+}
+</script>
+</body>
+</html>
