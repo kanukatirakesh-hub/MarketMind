@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -16,6 +15,7 @@ main{padding:16px;max-width:700px;margin:auto}
 .card{background:#102b40;padding:20px;border-radius:18px;margin-bottom:16px}
 button{width:100%;padding:14px;margin:8px 0;border:0;border-radius:12px;background:#36d399;color:#06251a;font-size:16px;font-weight:bold}
 .secondary{background:#203e52;color:#fff}
+.selected{background:#36d399;color:#06251a;border:3px solid #fff}
 .gold{background:linear-gradient(135deg,#ffd700,#ff9d00);color:#5a3800}
 textarea,input{width:100%;padding:13px;border-radius:12px;border:0;margin:8px 0;font-size:16px}
 .small{color:#b7c9d6;font-size:14px}
@@ -38,35 +38,36 @@ nav button{flex:1;margin:3px;padding:9px 1px;font-size:12px;background:transpare
 const $=id=>document.getElementById(id);
 const day=()=>Number(localStorage.getItem("day")||1);
 const level=()=>localStorage.getItem("level")||"Basic";
-const lang=()=>localStorage.getItem("lang");
+const lang=()=>localStorage.getItem("lang")||"en";
 const coins=()=>Number(localStorage.getItem("coins")||0);
 
-const lessons=[
-"Stock Market ante enti?",
-"Share ante enti?",
-"NSE mariyu BSE ante enti?",
-"Demat Account ante enti?",
-"Share price enduku maruthundi?",
-"Investing vs Trading",
-"Mutual Funds ante enti?",
-"IPO ante enti?",
-"Company profit ela chudali?",
-"Good company ela select cheyyali?"
-];
-const title=d=>lessons[(d-1)%lessons.length];
+const T={
+en:{home:"Home",lesson:"Lesson",practice:"Practice",history:"History",premium:"Premium",title:"3 Months. 1 Hour a Day.",sub:"Understand the Stock Market from zero.",promise:"90 Hours. No Waste. Only Value.",journey:"Your Journey",completed:"completed",today:"Today",plan:"Daily 1 Hour Plan",p1:"5 mins - Market Today",p2:"2 mins - Previous Class Recap",p3:"35 mins - Lesson",p4:"10 mins - Practice",p5:"8 mins - Notes + Quiz",start:"▶ Start Today's 1 Hour",notes:"📝 My Notes",histBtn:"📜 History / Revision",selectLevel:"Select Level",changeLang:"🌐 Change Language",market:"Market Today",marketText:"Here we explain whether the market went up or down today, which companies rose the most, which fell the most, and why.",global:"Global Market",globalText:"Important updates about US markets, oil and gold will appear here.",demo:"Note: This is demo data. Real data will be connected later.",nextRecap:"Next: Previous Class Recap →",recap:"Previous Class Recap",day1:"This is your Day 1. There is no previous class.",startLesson:"Start Day 1 Lesson →",yesterday:"Yesterday we learned:",remember:"Recall the main points once.",quizBtn:"Quiz • Win RK Coins 🪙",quiz:"Quiz",question:"Question: What is a share?",a:"A. A bank loan",b:"B. Small ownership in a company",c:"C. A government tax",correct:"✅ Correct!",already:"✅ Correct! You already got coins for this day.",wrong:"❌ Wrong. Correct answer: Small ownership in a company.",nextLesson:"Next: Today's Lesson →",concept:"Concept",conceptText:"The stock market is a place where company shares are bought and sold. Companies need money, and investors want a share in the company growth. The stock market brings both together.",example:"Real Example",exampleText:"If a company is divided into 100 small parts, each part is called a share. When you buy a share, you get small ownership in that company.",points:"Important Points",point1:"• A share means ownership, not a lottery ticket",point2:"• If the company grows, share value grows",point3:"• If the company falls, share value falls",mistake:"Common Mistake",mistakeText:"Do not buy a share just because someone told you. First understand the company.",nextPractice:"Next: Practice 🎯",writeNotes:"📝 Write Notes",dailyPractice:"Daily Practice",virtual:"Virtual Money",notReal:"This is not real money. Only for practice.",companyPh:"Company name, example: TCS",amountPh:"Amount, example: 10000",buy:"Practice Buy",complete:"✅ Complete Day",check:"Please enter company and correct amount",invested:"invested in practice",dayComplete:"Complete!",coinsGot:"RK Coins received",totalCoins:"Total Coins",learned:"What You Learned Today",preview:"Tomorrow Preview",previewText:"This is only an overview. The full lesson unlocks tomorrow.",backHome:"🏠 Back to Home",myNotes:"My Notes",notesText:"Write notes for this day. Notes for each day are saved separately.",notePh:"Write what you learned today in your own words...",saveNotes:"Save Notes",revisionNotes:"Revision Notes",noNotes:"No notes yet.",saved:"notes saved!",historyTitle:"History",daysDone:"Days completed",noHistory:"You have not completed any day yet.",revise:"🔁 Revise",backHistory:"← Back to History",revision:"Revision",revisionText:"A share means small ownership in a company. If the company grows, value grows. If it falls, value falls.",comingSoon:"Upgrade Coming Soon",premiumText:"Coming in Premium:",pf1:"📊 Real-time market data",pf2:"📘 Advanced lessons",pf3:"🤝 Personal mentor support",pf4:"🏆 Certificate",pf5:"🚫 Ad-free experience",notify:"🔔 Notify Me",notifyDone:"✅ Done! We will tell you first when Premium arrives."},
+te:{home:"హోమ్",lesson:"పాఠం",practice:"ప్రాక్టీస్",history:"చరిత్ర",premium:"ప్రీమియం",title:"3 నెలలు. రోజుకు 1 గంట.",sub:"సున్నా నుంచి స్టాక్ మార్కెట్ అర్థం చేసుకోండి.",promise:"90 గంటలు. వృథా లేదు. విలువ మాత్రమే.",journey:"మీ ప్రయాణం",completed:"పూర్తయింది",today:"ఈరోజు",plan:"రోజువారీ 1 గంట ప్లాన్",p1:"5 నిమిషాలు - ఈరోజు మార్కెట్",p2:"2 నిమిషాలు - మునుపటి క్లాస్ రీక్యాప్",p3:"35 నిమిషాలు - పాఠం",p4:"10 నిమిషాలు - ప్రాక్టీస్",p5:"8 నిమిషాలు - నోట్స్ + క్విజ్",start:"▶ ఈరోజు 1 గంట ప్రారంభించు",notes:"📝 నా నోట్స్",histBtn:"📜 చరిత్ర / రివిజన్",selectLevel:"స్థాయిని ఎంచుకోండి",changeLang:"🌐 భాష మార్చు",market:"ఈరోజు మార్కెట్",marketText:"ఈరోజు మార్కెట్ పెరిగిందా, తగ్గిందా, ఏ కంపెనీలు ఎక్కువ పెరిగాయి, ఏవి ఎక్కువ తగ్గాయి, ఎందుకు అనేది ఇక్కడ చెబుతాము.",global:"ప్రపంచ మార్కెట్",globalText:"అమెరికా మార్కెట్, చమురు, బంగారం గురించి ముఖ్యమైన విషయాలు ఇక్కడ ఉంటాయి.",demo:"గమనిక: ఇది డెమో డేటా. నిజమైన డేటా తర్వాత కలుపుతాము.",nextRecap:"తదుపరి: మునుపటి క్లాస్ రీక్యాప్ →",recap:"మునుపటి క్లాస్ రీక్యాప్",day1:"ఇది మీ మొదటి రోజు. మునుపటి క్లాస్ లేదు.",startLesson:"మొదటి రోజు పాఠం ప్రారంభించు →",yesterday:"నిన్న మనం నేర్చుకున్నది:",remember:"ముఖ్యమైన విషయాలు ఒకసారి గుర్తు చేసుకోండి.",quizBtn:"క్విజ్ • RK కాయిన్స్ గెలుచుకోండి 🪙",quiz:"క్విజ్",question:"ప్రశ్న: షేర్ అంటే ఏమిటి?",a:"A. బ్యాంక్ లోన్",b:"B. కంపెనీలో చిన్న యాజమాన్యం",c:"C. ప్రభుత్వ పన్ను",correct:"✅ సరైనది!",already:"✅ సరైనది! ఈ రోజు కాయిన్స్ ఇప్పటికే వచ్చాయి.",wrong:"❌ తప్పు. సరైన సమాధానం: కంపెనీలో చిన్న యాజమాన్యం.",nextLesson:"తదుపరి: ఈరోజు పాఠం →",concept:"భావన",conceptText:"స్టాక్ మార్కెట్ అంటే కంపెనీల షేర్లు కొనడానికి, అమ్మడానికి ఉన్న ప్రదేశం. కంపెనీలకు డబ్బు కావాలి, పెట్టుబడిదారులకు కంపెనీ వృద్ధిలో వాటా కావాలి. ఈ రెండింటినీ కలిపేదే స్టాక్ మార్కెట్.",example:"నిజమైన ఉదాహరణ",exampleText:"ఒక కంపెనీని 100 చిన్న భాగాలుగా విభజిస్తే, ఒక్కో భాగాన్ని షేర్ అంటారు. షేర్ కొంటే, ఆ కంపెనీలో మీకు చిన్న యాజమాన్యం వస్తుంది.",points:"ముఖ్యమైన విషయాలు",point1:"• షేర్ అంటే యాజమాన్యం, లాటరీ టికెట్ కాదు",point2:"• కంపెనీ పెరిగితే షేర్ విలువ పెరుగుతుంది",point3:"• కంపెనీ తగ్గితే షేర్ విలువ తగ్గుతుంది",mistake:"సాధారణ తప్పు",mistakeText:"ఎవరో చెప్పారని షేర్ కొనకండి. ముందు కంపెనీని అర్థం చేసుకోండి.",nextPractice:"తదుపరి: ప్రాక్టీస్ 🎯",writeNotes:"📝 నోట్స్ రాయండి",dailyPractice:"రోజువారీ ప్రాక్టీస్",virtual:"వర్చువల్ డబ్బు",notReal:"ఇది నిజమైన డబ్బు కాదు. ప్రాక్టీస్ కోసమే.",companyPh:"కంపెనీ పేరు, ఉదాహరణ: TCS",amountPh:"మొత్తం, ఉదాహరణ: 10000",buy:"ప్రాక్టీస్ కొనుగోలు",complete:"✅ రోజు పూర్తి చేయి",check:"కంపెనీ మరియు సరైన మొత్తం నమోదు చేయండి",invested:"ప్రాక్టీస్‌లో పెట్టుబడి పెట్టారు",dayComplete:"పూర్తయింది!",coinsGot:"RK కాయిన్స్ వచ్చాయి",totalCoins:"మొత్తం కాయిన్స్",learned:"ఈరోజు మీరు నేర్చుకున్నది",preview:"రేపటి ప్రివ్యూ",previewText:"ఇది కేవలం అవలోకనం మాత్రమే. పూర్తి పాఠం రేపు తెరుచుకుంటుంది.",backHome:"🏠 హోమ్‌కు తిరిగి వెళ్ళు",myNotes:"నా నోట్స్",notesText:"ఈ రోజు నోట్స్ రాయండి. ప్రతి రోజు నోట్స్ వేరుగా సేవ్ అవుతాయి.",notePh:"ఈరోజు నేర్చుకున్నది మీ మాటల్లో రాయండి...",saveNotes:"నోట్స్ సేవ్ చేయి",revisionNotes:"రివిజన్ నోట్స్",noNotes:"ఇంకా నోట్స్ లేవు.",saved:"నోట్స్ సేవ్ అయ్యాయి!",historyTitle:"చరిత్ర",daysDone:"పూర్తయిన రోజులు",noHistory:"మీరు ఇంకా ఏ రోజు పూర్తి చేయలేదు.",revise:"🔁 రివైజ్ చేయి",backHistory:"← చరిత్రకు తిరిగి వెళ్ళు",revision:"రివిజన్",revisionText:"షేర్ అంటే కంపెనీలో చిన్న యాజమాన్యం. కంపెనీ పెరిగితే విలువ పెరుగుతుంది, తగ్గితే విలువ తగ్గుతుంది.",comingSoon:"అప్‌గ్రేడ్ త్వరలో వస్తుంది",premiumText:"ప్రీమియంలో రాబోతున్నవి:",pf1:"📊 రియల్-టైమ్ మార్కెట్ డేటా",pf2:"📘 అడ్వాన్స్‌డ్ పాఠాలు",pf3:"🤝 వ్యక్తిగత మెంటర్ సపోర్ట్",pf4:"🏆 సర్టిఫికెట్",pf5:"🚫 ప్రకటనలు లేని అనుభవం",notify:"🔔 నాకు తెలియజేయి",notifyDone:"✅ అయింది! ప్రీమియం వచ్చినప్పుడు మీకే ముందు చెబుతాము."},
+hi:{home:"होम",lesson:"पाठ",practice:"प्रैक्टिस",history:"इतिहास",premium:"प्रीमियम",title:"3 महीने। रोज़ 1 घंटा।",sub:"शून्य से शेयर बाज़ार समझो।",promise:"90 घंटे। कोई बर्बादी नहीं। सिर्फ़ मूल्य।",journey:"आपकी यात्रा",completed:"पूरा हुआ",today:"आज",plan:"रोज़ का 1 घंटा प्लान",p1:"5 मिनट - आज का बाज़ार",p2:"2 मिनट - पिछली क्लास रीकैप",p3:"35 मिनट - पाठ",p4:"10 मिनट - प्रैक्टिस",p5:"8 मिनट - नोट्स + क्विज़",start:"▶ आज का 1 घंटा शुरू करो",notes:"📝 मेरे नोट्स",histBtn:"📜 इतिहास / रिवीज़न",selectLevel:"स्तर चुनो",changeLang:"🌐 भाषा बदलो",market:"आज का बाज़ार",marketText:"आज बाज़ार बढ़ा या गिरा, कौन सी कंपनियाँ सबसे ज़्यादा बढ़ीं, कौन सी सबसे ज़्यादा गिरीं और क्यों, यह यहाँ बताएंगे।",global:"वैश्विक बाज़ार",globalText:"अमेरिकी बाज़ार, तेल और सोने की महत्वपूर्ण बातें यहाँ होंगी।",demo:"नोट: यह डेमो डेटा है। असली डेटा बाद में जोड़ा जाएगा।",nextRecap:"अगला: पिछली क्लास रीकैप →",recap:"पिछली क्लास रीकैप",day1:"यह आपका पहला दिन है। पिछली क्लास नहीं है।",startLesson:"पहले दिन का पाठ शुरू करो →",yesterday:"कल हमने सीखा:",remember:"मुख्य बातें एक बार याद करो।",quizBtn:"क्विज़ • RK कॉइन जीतो 🪙",quiz:"क्विज़",question:"सवाल: शेयर क्या है?",a:"A. बैंक लोन",b:"B. कंपनी में छोटी हिस्सेदारी",c:"C. सरकारी टैक्स",correct:"✅ सही!",already:"✅ सही! आज के कॉइन पहले ही मिल चुके हैं।",wrong:"❌ गलत। सही जवाब: कंपनी में छोटी हिस्सेदारी।",nextLesson:"अगला: आज का पाठ →",concept:"अवधारणा",conceptText:"शेयर बाज़ार वह जगह है जहाँ कंपनियों के शेयर खरीदे और बेचे जाते हैं। कंपनियों को पैसे चाहिए और निवेशकों को कंपनी की वृद्धि में हिस्सा चाहिए। शेयर बाज़ार दोनों को जोड़ता है।",example:"असली उदाहरण",exampleText:"अगर एक कंपनी को 100 छोटे हिस्सों में बांटा जाए, तो हर हिस्से को शेयर कहते हैं। शेयर खरीदने पर आपको उस कंपनी में छोटी हिस्सेदारी मिलती है।",points:"महत्वपूर्ण बातें",point1:"• शेयर मतलब हिस्सेदारी, लॉटरी टिकट नहीं",point2:"• कंपनी बढ़ेगी तो शेयर का मूल्य बढ़ेगा",point3:"• कंपनी गिरेगी तो शेयर का मूल्य गिरेगा",mistake:"आम गलती",mistakeText:"किसी के कहने पर शेयर मत खरीदो। पहले कंपनी को समझो।",nextPractice:"अगला: प्रैक्टिस 🎯",writeNotes:"📝 नोट्स लिखो",dailyPractice:"रोज़ की प्रैक्टिस",virtual:"वर्चुअल पैसा",notReal:"यह असली पैसा नहीं है। सिर्फ़ प्रैक्टिस के लिए है।",companyPh:"कंपनी का नाम, उदाहरण: TCS",amountPh:"राशि, उदाहरण: 10000",buy:"प्रैक्टिस खरीद",complete:"✅ दिन पूरा करो",check:"कंपनी और सही राशि डालो",invested:"प्रैक्टिस में निवेश किया",dayComplete:"पूरा हुआ!",coinsGot:"RK कॉइन मिले",totalCoins:"कुल कॉइन",learned:"आज आपने क्या सीखा",preview:"कल का प्रीव्यू",previewText:"यह सिर्फ़ झलक है। पूरा पाठ कल खुलेगा।",backHome:"🏠 होम पर वापस जाओ",myNotes:"मेरे नोट्स",notesText:"इस दिन के नोट्स लिखो। हर दिन के नोट्स अलग सेव होते हैं।",notePh:"आज जो सीखा, अपने शब्दों में लिखो...",saveNotes:"नोट्स सेव करो",revisionNotes:"रिवीज़न नोट्स",noNotes:"अभी नोट्स नहीं हैं।",saved:"नोट्स सेव हो गए!",historyTitle:"इतिहास",daysDone:"पूरे हुए दिन",noHistory:"आपने अभी कोई दिन पूरा नहीं किया है।",revise:"🔁 रिवाइज़ करो",backHistory:"← इतिहास पर वापस जाओ",revision:"रिवीज़न",revisionText:"शेयर मतलब कंपनी में छोटी हिस्सेदारी। कंपनी बढ़ेगी तो मूल्य बढ़ेगा, गिरेगी तो मूल्य गिरेगा।",comingSoon:"अपग्रेड जल्द आ रहा है",premiumText:"प्रीमियम में आने वाला है:",pf1:"📊 रियल-टाइम मार्केट डेटा",pf2:"📘 एडवांस्ड पाठ",pf3:"🤝 पर्सनल मेंटर सपोर्ट",pf4:"🏆 सर्टिफिकेट",pf5:"🚫 बिना विज्ञापन अनुभव",notify:"🔔 मुझे बताओ",notifyDone:"✅ हो गया! प्रीमियम आने पर सबसे पहले आपको बताएंगे।"},
+tg:{home:"Home",lesson:"Lesson",practice:"Practice",history:"History",premium:"Premium",title:"3 Months. 1 Hour a Day.",sub:"Zero nunchi Stock Market ardham chesuko.",promise:"90 Hours. No Waste. Only Value.",journey:"Your Journey",completed:"completed",today:"Today",plan:"Daily 1 Hour Plan",p1:"5 mins - Market Today",p2:"2 mins - Previous Class Recap",p3:"35 mins - Lesson",p4:"10 mins - Practice",p5:"8 mins - Notes + Quiz",start:"▶ Start Today's 1 Hour",notes:"📝 My Notes",histBtn:"📜 History / Revision",selectLevel:"Select Level",changeLang:"🌐 Language Marchu",market:"Market Today",marketText:"Ee roju market periginda, padinda, ae companies ekkuva perigayi, aevi ekkuva padayi, enduku jarigindo ikkada cheptham.",global:"Global Market",globalText:"US market, oil, gold gurinchi important vishayalu ikkada untayi.",demo:"Note: Idhi demo data. Real data tarvata connect chestam.",nextRecap:"Next: Previous Class Recap →",recap:"Previous Class Recap",day1:"Idhi nee Day 1 bro. Previous class ledu.",startLesson:"Start Day 1 Lesson →",yesterday:"Ninna nerchukunnadi:",remember:"Main points okkasari gurthu chesuko.",quizBtn:"Quiz • RK Coins Geluchuko 🪙",quiz:"Quiz",question:"Question: Share ante enti?",a:"A. Bank loan",b:"B. Company lo chinna ownership",c:"C. Government tax",correct:"✅ Correct bro!",already:"✅ Correct! Ee day coins already vachayi.",wrong:"❌ Wrong bro. Correct answer: Company lo chinna ownership.",nextLesson:"Next: Today's Lesson →",concept:"Concept",conceptText:"Stock market ante companies shares konadaniki, ammadaniki unna place. Company ki money kavali, investor ki company growth lo share kavali. Ee rendu kalise place eh stock market.",example:"Real Example",exampleText:"Oka company ni 100 chinna parts ga divide chesthe, okko part ni share antam. Share konnav ante aa company lo neeku chinna ownership vachinatte.",points:"Important Points",point1:"• Share ante ownership, lottery ticket kadu",point2:"• Company perigite share value peruguthundi",point3:"• Company padithe share value paduthundi",mistake:"Common Mistake",mistakeText:"Evado cheppadu ani share konakudadu. Mundu company ni ardham chesukovali.",nextPractice:"Next: Practice 🎯",writeNotes:"📝 Notes Rayi",dailyPractice:"Daily Practice",virtual:"Virtual Money",notReal:"Idhi real money kadu. Practice kosame.",companyPh:"Company name, example: TCS",amountPh:"Amount, example: 10000",buy:"Practice Buy",complete:"✅ Complete Day",check:"Company mariyu correct amount enter chey bro",invested:"practice lo invest chesav",dayComplete:"Complete!",coinsGot:"RK Coins vachayi",totalCoins:"Total Coins",learned:"Ee Roju Nerchukunnadi",preview:"Repu Preview",previewText:"Idhi just overview matrame. Full lesson repu unlock avtundi.",backHome:"🏠 Back to Home",myNotes:"My Notes",notesText:"Ee day notes rayi. Prathi day notes separate ga save avtayi.",notePh:"Ee roju nerchukunnadi nee words lo rayi...",saveNotes:"Save Notes",revisionNotes:"Revision Notes",noNotes:"Inka notes levu.",saved:"notes save ayyayi!",historyTitle:"History",daysDone:"Complete chesina days",noHistory:"Inka ae day complete cheyyaledu.",revise:"🔁 Revise Chey",backHistory:"← Back to History",revision:"Revision",revisionText:"Share ante company lo chinna ownership. Company perigite value peruguthundi, padithe value paduthundi.",comingSoon:"Upgrade Coming Soon",premiumText:"Premium lo rabothunnavi:",pf1:"📊 Real-time market data",pf2:"📘 Advanced lessons",pf3:"🤝 Personal mentor support",pf4:"🏆 Certificate",pf5:"🚫 Ad-free experience",notify:"🔔 Notify Me",notifyDone:"✅ Done! Premium vachinappudu neeku first cheptham."}
+};
+const t=()=>T[lang()];
+
+const lessons={
+en:["What is the Stock Market?","What is a Share?","What are NSE and BSE?","What is a Demat Account?","Why does a share price change?","Investing vs Trading","What are Mutual Funds?","What is an IPO?","How to check company profit?","How to select a good company?"],
+te:["స్టాక్ మార్కెట్ అంటే ఏమిటి?","షేర్ అంటే ఏమిటి?","NSE మరియు BSE అంటే ఏమిటి?","డీమ్యాట్ ఖాతా అంటే ఏమిటి?","షేర్ ధర ఎందుకు మారుతుంది?","పెట్టుబడి vs ట్రేడింగ్","మ్యూచువల్ ఫండ్స్ అంటే ఏమిటి?","IPO అంటే ఏమిటి?","కంపెనీ లాభం ఎలా చూడాలి?","మంచి కంపెనీని ఎలా ఎంచుకోవాలి?"],
+hi:["शेयर बाज़ार क्या है?","शेयर क्या है?","NSE और BSE क्या हैं?","डीमैट खाता क्या है?","शेयर की कीमत क्यों बदलती है?","निवेश vs ट्रेडिंग","म्यूचुअल फंड क्या हैं?","IPO क्या है?","कंपनी का लाभ कैसे देखें?","अच्छी कंपनी कैसे चुनें?"],
+tg:["Stock Market ante enti?","Share ante enti?","NSE mariyu BSE ante enti?","Demat Account ante enti?","Share price enduku maruthundi?","Investing vs Trading","Mutual Funds ante enti?","IPO ante enti?","Company profit ela chudali?","Good company ela select cheyyali?"]
+};
+const title=d=>lessons[lang()][(d-1)%10];
 
 function showCoins(){$("coinBox").innerHTML="🪙 RK "+coins();}
-function addCoins(n){
-localStorage.setItem("coins",coins()+n);showCoins();
-}
+function addCoins(n){localStorage.setItem("coins",coins()+n);showCoins();}
 
 function nav(){
+let x=t();
 $("nav").innerHTML=`
-<button onclick="home()">🏠<br>Home</button>
-<button onclick="briefing()">📘<br>Lesson</button>
-<button onclick="practice()">🎯<br>Practice</button>
-<button onclick="historyPage()">📜<br>History</button>
-<button onclick="premium()">👑<br>Premium</button>`;
+<button onclick="home()">🏠<br>${x.home}</button>
+<button onclick="briefing()">📘<br>${x.lesson}</button>
+<button onclick="practice()">🎯<br>${x.practice}</button>
+<button onclick="historyPage()">📜<br>${x.history}</button>
+<button onclick="premium()">👑<br>${x.premium}</button>`;
 showCoins();
 }
 
@@ -75,231 +76,201 @@ $("nav").innerHTML="";
 $("app").innerHTML=`<div class="card">
 <p class="small">MARKETMIND</p><h2>Choose Your Language</h2>
 <p>మీ భాషను ఎంచుకోండి • अपनी भाषा चुनो</p>
-<button onclick="setLang('te')">తెలుగు</button>
-<button onclick="setLang('en')">English</button>
-<button onclick="setLang('hi')">हिन्दी</button>
-<button onclick="setLang('tg')">Tenglish</button></div>`;
+<button class="${lang()=='te'?'selected':'secondary'}" onclick="setLang('te')">${lang()=='te'?'✅ ':''}తెలుగు</button>
+<button class="${lang()=='en'?'selected':'secondary'}" onclick="setLang('en')">${lang()=='en'?'✅ ':''}English</button>
+<button class="${lang()=='hi'?'selected':'secondary'}" onclick="setLang('hi')">${lang()=='hi'?'✅ ':''}हिन्दी</button>
+<button class="${lang()=='tg'?'selected':'secondary'}" onclick="setLang('tg')">${lang()=='tg'?'✅ ':''}Tenglish</button></div>`;
 showCoins();
 }
 function setLang(l){localStorage.setItem("lang",l);home();}
 function setLevel(l){localStorage.setItem("level",l);home();}
+function levelBtn(l){
+let sel=level()===l;
+return `<button class="${sel?'selected':'secondary'}" onclick="setLevel('${l}')">${sel?'✅ ':''}${l}</button>`;
+}
 
 function home(){
-if(!lang()){chooseLang();return;}
+if(!localStorage.getItem("lang")){chooseLang();return;}
 nav();
-let d=Math.min(day(),90),p=Math.round(d/90*100);
+let x=t(),d=Math.min(day(),90),p=Math.round(d/90*100);
 $("app").innerHTML=`<div class="card">
-<p class="small">MARKETMIND • 90 DAYS PROGRAM</p>
-<h2>3 Months. 1 Hour a Day.</h2>
-<p><b>Zero nunchi Stock Market ardham chesuko.</b></p>
-<p>90 Hours. No Waste. Only Value.</p>
-<h3>Your Journey</h3>
+<p class="small">MARKETMIND • 90 DAYS</p>
+<h2>${x.title}</h2><p><b>${x.sub}</b></p><p>${x.promise}</p>
+<h3>${x.journey}</h3>
 <p>Day <b>${d} / 90</b> • ${level()} • 🪙 RK ${coins()}</p>
 <div class="bar"><div class="fill" style="width:${p}%"></div></div>
-<p class="small">${p}% completed</p>
-<h3>Today: Day ${d}</h3><p><b>${title(d)}</b></p>
-<h3>Daily 1 Hour Plan</h3>
-<p>📰 5 mins - Market Today</p>
-<p>🔁 2 mins - Previous Class Recap</p>
-<p>📘 35 mins - Day ${d} Lesson</p>
-<p>🎯 10 mins - Practice</p>
-<p>📝 8 mins - Notes + Quiz</p>
-<button onclick="briefing()">▶ Start Today's 1 Hour</button>
-<button class="secondary" onclick="notesPage()">📝 My Notes</button>
-<button class="secondary" onclick="historyPage()">📜 History / Revision</button>
-<h3>Select Level</h3>
-<button onclick="setLevel('Basic')">Basic</button>
-<button class="secondary" onclick="setLevel('Medium')">Medium</button>
-<button class="secondary" onclick="setLevel('Advanced')">Advanced</button>
-<button class="secondary" onclick="chooseLang()">🌐 Change Language</button>
+<p class="small">${p}% ${x.completed}</p>
+<h3>${x.today}: Day ${d}</h3><p><b>${title(d)}</b></p>
+<h3>${x.plan}</h3>
+<p>📰 ${x.p1}</p><p>🔁 ${x.p2}</p><p>📘 ${x.p3}</p><p>🎯 ${x.p4}</p><p>📝 ${x.p5}</p>
+<button onclick="briefing()">${x.start}</button>
+<button class="secondary" onclick="notesPage()">${x.notes}</button>
+<button class="secondary" onclick="historyPage()">${x.histBtn}</button>
+<h3>${x.selectLevel}</h3>
+${levelBtn('Basic')}${levelBtn('Medium')}${levelBtn('Advanced')}
+<button class="secondary" onclick="chooseLang()">${x.changeLang}</button>
 </div>`;
 }
 
 function briefing(){
-nav();
+nav();let x=t();
 $("app").innerHTML=`<div class="card">
-<p class="small">STEP 1 • 5 MINS • DEMO DATA</p>
-<h2>📰 Market Today</h2>
-<h3>🇮🇳 Indian Market</h3>
-<p><b>Nifty 50:</b> Demo data</p><p><b>Sensex:</b> Demo data</p>
-<p>Ee roju market periginda, padinda, ae companies ekkuva perigayi, aevi padayi, enduku jarigindo ikkada cheptham.</p>
-<h3>🌍 Global Market</h3>
-<p>US market, oil, gold gurinchi important vishayalu ikkada untayi.</p>
-<p class="small">Note: Idhi demo data. Real data tarvata connect chestam.</p>
-<button onclick="recap()">Next: Previous Class Recap →</button></div>`;
+<p class="small">STEP 1 • 5 MINS • DEMO</p>
+<h2>📰 ${x.market}</h2>
+<p><b>Nifty 50:</b> Demo</p><p><b>Sensex:</b> Demo</p><p>${x.marketText}</p>
+<h3>🌍 ${x.global}</h3><p>${x.globalText}</p>
+<p class="small">${x.demo}</p>
+<button onclick="recap()">${x.nextRecap}</button></div>`;
 }
 
 function recap(){
+let x=t();
 if(day()===1){
 $("app").innerHTML=`<div class="card">
-<p class="small">STEP 2 • 2 MINS</p><h2>🔁 Previous Class Recap</h2>
-<p>Idhi nee Day 1. Previous class ledu.</p>
-<button onclick="lesson()">Start Day 1 Lesson →</button></div>`;return;
+<p class="small">STEP 2 • 2 MINS</p><h2>🔁 ${x.recap}</h2><p>${x.day1}</p>
+<button onclick="lesson()">${x.startLesson}</button></div>`;return;
 }
 $("app").innerHTML=`<div class="card">
-<p class="small">STEP 2 • 2 MINS</p><h2>🔁 Previous Class Recap</h2>
-<p>Ninna nerchukunnadi:</p><h3>${title(day()-1)}</h3>
-<p>Main points okkasari gurthu chesuko.</p>
-<button onclick="quiz()">Quiz • Win RK Coins 🪙</button></div>`;
+<p class="small">STEP 2 • 2 MINS</p><h2>🔁 ${x.recap}</h2>
+<p>${x.yesterday}</p><h3>${title(day()-1)}</h3><p>${x.remember}</p>
+<button onclick="quiz()">${x.quizBtn}</button></div>`;
 }
 
 function quiz(){
-$("app").innerHTML=`<div class="card"><h2>✅ Quiz</h2>
-<p><b>Question:</b> Share ante enti?</p>
-<button onclick="answer(false)">A. Bank loan</button>
-<button onclick="answer(true)">B. Company lo chinna ownership</button>
-<button onclick="answer(false)">C. Government tax</button>
+let x=t();
+$("app").innerHTML=`<div class="card"><h2>✅ ${x.quiz}</h2>
+<p><b>${x.question}</b></p>
+<button onclick="answer(false)">${x.a}</button>
+<button onclick="answer(true)">${x.b}</button>
+<button onclick="answer(false)">${x.c}</button>
 <p id="result"></p></div>`;
 }
 function answer(ok){
-let key="quizDay"+day();
-if(ok && !localStorage.getItem(key)){
+let x=t(),key="quizDay"+day();
+if(ok&&!localStorage.getItem(key)){
 addCoins(10);localStorage.setItem(key,"done");
-$("result").innerHTML="✅ Correct! <b>+10 RK Coins 🪙</b>";
-}else if(ok){
-$("result").innerHTML="✅ Correct! Ee day coins already vachayi.";
-}else{
-$("result").innerHTML="❌ Wrong. Correct answer: Company lo chinna ownership.";
-}
-$("result").innerHTML+=`<br><br><button onclick="lesson()">Next: Today's Lesson →</button>`;
+$("result").innerHTML=x.correct+" <b>+10 RK 🪙</b>";
+}else if(ok){$("result").innerHTML=x.already;}
+else{$("result").innerHTML=x.wrong;}
+$("result").innerHTML+=`<br><br><button onclick="lesson()">${x.nextLesson}</button>`;
 }
 
 function lesson(){
-nav();
-let d=day();
+nav();let x=t(),d=day();
 $("app").innerHTML=`<div class="card">
 <p class="small">STEP 3 • 35 MINS • DAY ${d} • ${level()}</p>
 <h2>📘 Day ${d}: ${title(d)}</h2>
-<p>Ee lesson lo manam ee topic ni zero nunchi, real example tho, detail ga nerchukuntam.</p>
-<h3>Concept</h3>
-<p>Stock market ante companies shares konadaniki, ammadaniki unna place. Company ki money kavali, investor ki company growth lo share kavali. Ee rendu kalise place eh stock market.</p>
-<h3>Real Example</h3>
-<p>Oka company ni 100 chinna parts ga divide chesthe, okko part ni share antam. Share konnav ante aa company lo neeku chinna ownership vachinatte.</p>
-<h3>Important Points</h3>
-<p>• Share ante ownership, lottery ticket kadu</p>
-<p>• Company perigite share value peruguthundi</p>
-<p>• Company padithe share value paduthundi</p>
-<h3>Common Mistake</h3>
-<p>Evado cheppadu ani share konakudadu. Mundu company ni ardham chesukovali.</p>
-<button onclick="practice()">Next: Practice 🎯</button>
-<button class="secondary" onclick="notesPage()">📝 Notes Rayi</button>
+<h3>${x.concept}</h3><p>${x.conceptText}</p>
+<h3>${x.example}</h3><p>${x.exampleText}</p>
+<h3>${x.points}</h3><p>${x.point1}</p><p>${x.point2}</p><p>${x.point3}</p>
+<h3>${x.mistake}</h3><p>${x.mistakeText}</p>
+<button onclick="practice()">${x.nextPractice}</button>
+<button class="secondary" onclick="notesPage()">${x.writeNotes}</button>
 </div>`;
 }
 
 function practice(){
-nav();
+nav();let x=t();
 let money=Number(localStorage.getItem("practiceMoney")||100000);
 $("app").innerHTML=`<div class="card">
-<p class="small">STEP 4 • 10 MINS</p><h2>🎯 Daily Practice</h2>
-<p>Virtual Money: <b>₹${money.toLocaleString("en-IN")}</b></p>
-<p>RK Coins: <b>🪙 ${coins()}</b></p>
-<p class="small">Idhi real money kadu. Practice kosame.</p>
-<input id="company" placeholder="Company name, example: TCS">
-<input id="amount" type="number" placeholder="Amount, example: 10000">
-<button onclick="buyPractice()">Practice Buy</button>
+<p class="small">STEP 4 • 10 MINS</p><h2>🎯 ${x.dailyPractice}</h2>
+<p>${x.virtual}: <b>₹${money.toLocaleString("en-IN")}</b></p>
+<p>RK: <b>🪙 ${coins()}</b></p>
+<p class="small">${x.notReal}</p>
+<input id="company" placeholder="${x.companyPh}">
+<input id="amount" type="number" placeholder="${x.amountPh}">
+<button onclick="buyPractice()">${x.buy}</button>
 <p id="practiceResult"></p>
-<button class="gold" onclick="completeDay()">✅ Complete Day ${day()}</button>
+<button class="gold" onclick="completeDay()">${x.complete} ${day()}</button>
 </div>`;
 }
 function buyPractice(){
+let x=t();
 let money=Number(localStorage.getItem("practiceMoney")||100000);
 let amount=Number($("amount").value),company=$("company").value;
-if(!company||amount<=0||amount>money){alert("Company mariyu correct amount enter chey");return;}
+if(!company||amount<=0||amount>money){alert(x.check);return;}
 localStorage.setItem("practiceMoney",money-amount);
-$("practiceResult").innerHTML="✅ Practice ga <b>"+company+"</b> lo ₹"+amount.toLocaleString("en-IN")+" invest chesav.";
+$("practiceResult").innerHTML="✅ <b>"+company+"</b> • ₹"+amount.toLocaleString("en-IN")+" "+x.invested;
 }
 
 function completeDay(){
-let d=day();
-let history=JSON.parse(localStorage.getItem("history")||"[]");
-if(!history.find(x=>x.day===d)){
-history.push({day:d,title:title(d),date:new Date().toLocaleDateString("en-IN")});
-localStorage.setItem("history",JSON.stringify(history));
+let x=t(),d=day();
+let h=JSON.parse(localStorage.getItem("history")||"[]");
+if(!h.find(i=>i.day===d)){
+h.push({day:d,date:new Date().toLocaleDateString("en-IN")});
+localStorage.setItem("history",JSON.stringify(h));
 addCoins(20);
 }
 localStorage.setItem("day",d+1);
 $("app").innerHTML=`<div class="card" style="text-align:center">
-<h2>🎉 Day ${d} Complete!</h2>
+<h2>🎉 Day ${d} ${x.dayComplete}</h2>
 <div class="bigcoin">RK</div>
-<p><b>+20 RK Coins</b> vachayi 🪙</p>
-<p>Total Coins: <b>${coins()}</b></p>
-</div>
+<p><b>+20</b> ${x.coinsGot} 🪙</p>
+<p>${x.totalCoins}: <b>${coins()}</b></p></div>
 <div class="card">
-<h3>✅ Ee Roju Nerchukunnadi</h3>
-<p><b>${title(d)}</b></p>
-<p>• Main concept ardham ayindi</p>
-<p>• Real example chusav</p>
-<p>• Practice chesav</p>
-<h3>👀 Repu Day ${d+1} Preview</h3>
+<h3>✅ ${x.learned}</h3><p><b>${title(d)}</b></p>
+<p>${x.point1}</p><p>${x.point2}</p><p>${x.point3}</p>
+<h3>👀 Day ${d+1} ${x.preview}</h3>
 <p><b>${title(d+1)}</b></p>
-<p class="small">Idhi just overview matrame. Full lesson repu unlock avtundi.</p>
-<button onclick="notesPage()">📝 Day ${d} Notes Rayi</button>
-<button class="secondary" onclick="home()">🏠 Back to Home</button>
+<p class="small">${x.previewText}</p>
+<button onclick="notesPage()">${x.writeNotes}</button>
+<button class="secondary" onclick="home()">${x.backHome}</button>
 </div>`;
 showCoins();
 }
 
 function notesPage(){
-nav();
-let d=Math.max(1,day()-1);
+nav();let x=t(),d=Math.max(1,day()-1);
 let all=JSON.parse(localStorage.getItem("dayNotes")||"{}");
 let list=Object.keys(all).sort((a,b)=>a-b).map(k=>
-`<p><b>Day ${k}:</b> ${all[k]}</p>`).join("")||"<p class='small'>Inka notes levu.</p>";
+`<p><b>Day ${k}:</b> ${all[k]}</p>`).join("")||`<p class="small">${x.noNotes}</p>`;
 $("app").innerHTML=`<div class="card">
-<h2>📝 My Notes</h2>
-<p>Day <b>${d}</b> notes rayi. Prathi day notes separate ga save avtayi.</p>
-<textarea id="note" rows="7" placeholder="Ee roju nerchukunnadi nee words lo rayi...">${all[d]||""}</textarea>
-<button onclick="saveNote(${d})">Save Day ${d} Notes</button>
-<h3>Revision Notes</h3>${list}
-</div>`;
+<h2>${x.myNotes}</h2><p>Day <b>${d}</b> • ${x.notesText}</p>
+<textarea id="note" rows="7" placeholder="${x.notePh}">${all[d]||""}</textarea>
+<button onclick="saveNote(${d})">${x.saveNotes}</button>
+<h3>${x.revisionNotes}</h3>${list}</div>`;
 }
 function saveNote(d){
 let all=JSON.parse(localStorage.getItem("dayNotes")||"{}");
 all[d]=$("note").value;
 localStorage.setItem("dayNotes",JSON.stringify(all));
-alert("Day "+d+" notes save ayyayi!");
+alert("Day "+d+" "+t().saved);
 notesPage();
 }
 
 function historyPage(){
-nav();
-let history=JSON.parse(localStorage.getItem("history")||"[]");
-let list=history.length?history.map(x=>
-`<div class="card"><h3>✅ Day ${x.day}: ${x.title}</h3>
-<p class="small">Completed: ${x.date}</p>
-<button class="secondary" onclick="revision(${x.day})">🔁 Revise Chey</button></div>`).join("")
-:"<div class='card'><p>Inka ae day complete cheyyaledu.</p></div>";
-$("app").innerHTML=`<div class="card"><h2>📜 History</h2>
-<p>Complete chesina days: <b>${history.length} / 90</b></p>
-<p>RK Coins: <b>🪙 ${coins()}</b></p></div>`+list;
+nav();let x=t();
+let h=JSON.parse(localStorage.getItem("history")||"[]");
+let list=h.length?h.map(i=>
+`<div class="card"><h3>✅ Day ${i.day}: ${title(i.day)}</h3>
+<p class="small">${i.date}</p>
+<button class="secondary" onclick="revision(${i.day})">${x.revise}</button></div>`).join("")
+:`<div class="card"><p>${x.noHistory}</p></div>`;
+$("app").innerHTML=`<div class="card"><h2>📜 ${x.historyTitle}</h2>
+<p>${x.daysDone}: <b>${h.length} / 90</b></p>
+<p>RK: <b>🪙 ${coins()}</b></p></div>`+list;
 }
 function revision(d){
+let x=t();
 $("app").innerHTML=`<div class="card">
-<p class="small">REVISION • DAY ${d}</p>
-<h2>📘 ${title(d)}</h2>
-<p>Share ante company lo chinna ownership. Company perigite value peruguthundi, padithe value paduthundi.</p>
-<button onclick="historyPage()">← Back to History</button></div>`;
+<p class="small">${x.revision} • DAY ${d}</p>
+<h2>📘 ${title(d)}</h2><p>${x.revisionText}</p>
+<button onclick="historyPage()">${x.backHistory}</button></div>`;
 }
 
 function premium(){
-nav();
+nav();let x=t();
 $("app").innerHTML=`<div class="card" style="text-align:center">
-<h2>👑 MarketMind Premium</h2>
+<h2>👑 MarketMind ${x.premium}</h2>
 <div class="bigcoin">RK</div>
-<h3>Upgrade Coming Soon</h3>
-<p>Premium lo rabothunnavi:</p>
-<p>📊 Real-time market data</p>
-<p>📘 Advanced lessons</p>
-<p>🤝 Personal mentor support</p>
-<p>🏆 Certificate</p>
-<p>🚫 Ad-free experience</p>
-<button class="gold" onclick="notifyPremium()">🔔 Notify Me</button>
-<p id="notifyResult"></p>
-</div>`;
+<h3>${x.comingSoon}</h3><p>${x.premiumText}</p>
+<p>${x.pf1}</p><p>${x.pf2}</p><p>${x.pf3}</p><p>${x.pf4}</p><p>${x.pf5}</p>
+<button class="gold" onclick="notifyPremium()">${x.notify}</button>
+<p id="notifyResult"></p></div>`;
 }
 function notifyPremium(){
 localStorage.setItem("premiumNotify","yes");
-$("notifyResult").innerHTML="✅ Done! Premium vachinappudu neeku first cheptham.";
+$("notifyResult").innerHTML=t().notifyDone;
 }
 
 home();
