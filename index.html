@@ -1,102 +1,93 @@
-
-
- "A monthly  question:"What does owning a share represent?",
-
- answers:[salary"
- ],<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>MarketMind</title>
-
 <style>
 *{box-sizing:border-box}
-body{
- margin:0;
- font-family:Arial,sans-serif;
- background:#081421;
- color:#edf4f8;
-}
-header{
- background:#102438;
- padding:20px;
- text-align:center;
- border-bottom:1px solid #244158;
-}
+body{margin:0;font-family:Arial,sans-serif;background:#081421;color:#edf4fa}
+header{background:#10243b;padding:20px;text-align:center;border-bottom:1px solid #244158}
 header h1{margin:0;color:#36d399}
-header p{margin:7px 0 0;color:#a9bdcc}
-nav{
- display:flex;
- justify-content:center;
- flex-wrap:wrap;
- gap:10px;
- padding:12px;
- background:#102438;
-}
-button{
- background:#16a878;
- color:white;
- border:0;
- padding:11px 16px;
- border-radius:8px;
- cursor:pointer;
- font-weight:bold;
-}
-button:hover{background:#0d8d65}
+header p{margin:7px 0 0;color:#9bbdcc}
+nav{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;padding:12px;background:#10243b}
+button{background:#16a870;color:white;border:0;padding:11px 16px;border-radius:8px;font-weight:bold;cursor:pointer}
+button:hover{background:#0d8b5d}
 .secondary{background:#263e52}
-main{
- max-width:850px;
- margin:auto;
- padding:20px;
-}
-.card{
- background:#13283a;
- padding:18px;
- border-radius:12px;
- margin:15px 0;
- border:1px solid #244158;
-}
-h2,h3{color:#42d9a2}
-p{line-height:1.7;color:#d7e3ec}
-.small{color:#9eb2c1;font-size:13px}
-select,textarea{
- width:100%;
- padding:12px;
- margin:10px 0;
- border-radius:8px;
- border:1px solid #36546a;
- background:#0b1c2a;
- color:white;
- font-size:15px;
-}
+main{max-width:850px;margin:auto;padding:20px}
+.card{background:#13283a;padding:18px;border-radius:12px;margin:15px 0;border:1px solid #244158}
+h2,h3{color:#42d992}
+p{line-height:1.7;color:#d7e6ec}
+.small{color:#9bb2c1;font-size:13px}
+select,textarea{width:100%;padding:12px;margin:10px 0;border-radius:8px;border:1px solid #30546a;background:#0b1c2a;color:white;font-size:15px}
 textarea{min-height:130px;resize:vertical}
-.option{
- display:block;
- width:100%;
- text-align:left;
- margin:9px 0;
- background:#263e52;
-}
-.option:hover{background:#34536b}
-#feedback{font-weight:bold;line-height:1.7}
-footer{text-align:center;padding:25px;color:#8da5b6}
+.option{display:block;width:100%;text-align:left;margin:8px 0;background:#203e52}
+.option.correct{background:#14532d}
+.option.wrong{background:#7f1d1d}
+.option:disabled{opacity:.9}
 </style>
 </head>
-
 <body>
-
 <header>
-<h1>MarketMind 📈</h1>
+<h1>MarketMind</h1>
 <p>Learn. Practice. Understand. Improve.</p>
 </header>
-
 <nav>
 <button onclick="home()">Home</button>
 <button onclick="learn()">Learn</button>
 <button onclick="notes()">My Notes</button>
-<button onclick="profile()">Progress</button>
+<button onclick="profile()">Profile</button>
 </nav>
-
 <main id="app"></main>
- Lesson</button
+
+<script>
+const lessons=[
+{day:1,title:"Introduction to Stock Market",
+en:"The stock market is a place where shares of companies are bought and sold. Companies raise money from the public, and investors can become part owners.",
+te:"Stock market ante companies shares koni amme place. Company public nunchi money teesukuntundi, investors chinna owners avtారు.",
+exampleEn:"A company needing money to grow can sell shares to the public.",
+exampleTe:"Company grow avvalante public ki shares ammi money collect chestundi.",
+points:["It connects companies and investors","Prices change due to demand and supply","Investing has return and risk"],
+quiz:[
+{q:"What is the stock market?",options:["Place to buy and sell shares","A bank","A vegetable market","A government office"],answer:0,whyEn:"Shares are bought and sold in the stock market.",whyTe:"Shares konedi ammedi stock market lone."},
+{q:"Why do companies sell shares?",options:["To close company","To raise money for growth","To avoid customers","To stop work"],answer:1,whyEn:"Companies raise money to grow.",whyTe:"Grow avvadam kosam money collect chestayi."},
+{q:"True or False: Share prices never change.",options:["True","False"],answer:1,whyEn:"Demand and supply keep changing.",whyTe:"Demand supply maruthayi kabatti price maruthundi."},
+{q:"Many buyers, very few sellers. Price generally:",options:["Goes up","Becomes zero","Stays fixed","Always falls"],answer:0,whyEn:"High demand can push price up.",whyTe:"Konali anukune vallu ekkuva unte price perigochu."},
+{q:"Buying without understanding the company is:",options:["Good research","Risky","Guaranteed profit","No risk"],answer:1,whyEn:"Learning must come before investing.",whyTe:"Mundu nerchukovali, tarvata decide cheyyali."}
+]},
+{day:2,title:"What are Shares?",
+en:"A share is a small unit of ownership in a company. Owning shares means owning a small part of that company.",
+te:"Share ante company lo chinna ownership piece. Shares unte company lo neeku chinna bhagam undi.",
+exampleEn:"If a company has 1,000 shares and you buy 10, you own 1%.",
+exampleTe:"Company ki 1,000 shares unte, nuvvu 10 konnav ante neeku 1% ownership.",
+points:["Share means part ownership","Owners are called shareholders","Price can go up or down"],
+quiz:[
+{q:"What does a share represent?",options:["A bank loan","Small ownership in a company","Fixed salary","A product"],answer:1,whyEn:"A share is part ownership.",whyTe:"Share ante chinna ownership."},
+{q:"A person who owns shares is a:",options:["Customer","Shareholder","Manager","Seller"],answer:1,whyEn:"Share owners are shareholders.",whyTe:"Shares unna vadini shareholder antaru."},
+{q:"True or False: Share price always increases.",options:["True","False"],answer:1,whyEn:"Price can go up or down.",whyTe:"Price perigochu, taggochu."},
+{q:"Company has 2,000 shares. You own 20. Your ownership?",options:["10%","1%","20%","0.1%"],answer:1,whyEn:"20 / 2000 = 1%.",whyTe:"20 ni 2000 tho divide cheste 1%."},
+{q:"If company business grows well, share price may:",options:["Increase","Become zero","Stay fixed","Never react"],answer:0,whyEn:"Growth can increase value, but no guarantee.",whyTe:"Value perigochu, kani guarantee ledu."}
+]}
+];
+let currentLesson=null,quizIndex=0,score=0,answered=false,wrongAnswers=[];
+function getDay(){return parseInt(localStorage.getItem("mmDay")||"1")}
+function getLevel(){return localStorage.getItem("mmLevel")||"Basic"}
+function home(){document.getElementById("app").innerHTML=`<div class="card"><h2>Welcome to MarketMind</h2><p>Level: <b>${getLevel()}</b></p><p>Next Lesson: <b>Day ${Math.min(getDay(),2)}</b></p><h3>Select Level</h3><button onclick="saveLevel('Basic')">Basic</button> <button onclick="saveLevel('Medium')">Medium</button> <button onclick="saveLevel('Advanced')">Advanced</button><br><br><button class="secondary" onclick="learn()">Start Learning</button></div>`}
+function saveLevel(l){localStorage.setItem("mmLevel",l);home()}
+function learn(){let u=getDay(),h=`<div class="card"><h2>Your Lessons</h2>`;lessons.forEach(l=>{let locked=l.day>u;h+=`<button class="option" ${locked?"disabled":""} onclick="openLesson(${l.day})">${locked?"🔒":"📘"} Day ${l.day}: ${l.title}</button>`});h+=`<p class="small">Lesson complete cheste next day unlock avtundi.</p></div>`;document.getElementById("app").innerHTML=h}
+function openLesson(day){currentLesson=lessons.find(l=>l.day===day);let l=currentLesson;document.getElementById("app").innerHTML=`<div class="card"><p class="small">DAY ${l.day}</p><h2>${l.title}</h2><h3>English Explanation</h3><p>${l.en}</p><h3>Tenglish Explanation</h3><p>${l.te}</p><h3>Example - English</h3><p>${l.exampleEn}</p><h3>Example - Tenglish</h3><p>${l.exampleTe}</p><h3>Important Points</h3>${l.points.map(p=>`<p>✅ ${p}</p>`).join("")}<button onclick="startQuiz()">Start Quiz - 5 Questions</button></div>`}
+function startQuiz(){quizIndex=0;score=0;wrongAnswers=[];showQuestion()}
+function showQuestion(){answered=false;let i=currentLesson.quiz[quizIndex];document.getElementById("app").innerHTML=`<div class="card"><p class="small">QUESTION ${quizIndex+1} / 5 &nbsp; | &nbsp; SCORE: ${score}</p><h3>${i.q}</h3>${i.options.map((o,x)=>`<button class="option" id="opt${x}" onclick="answer(${x})">${o}</button>`).join("")}<div id="feedback"></div></div>`}
+function answer(s){if(answered)return;answered=true;let i=currentLesson.quiz[quizIndex],ok=s===i.answer;if(ok)score++;else wrongAnswers.push({q:i.q,your:i.options[s],correct:i.options[i.answer],whyEn:i.whyEn,whyTe:i.whyTe});i.options.forEach((o,x)=>{let b=document.getElementById("opt"+x);b.disabled=true;if(x===i.answer)b.classList.add("correct");if(x===s&&!ok)b.classList.add("wrong")});document.getElementById("feedback").innerHTML=`<p><b>${ok?"✅ Correct!":"❌ Wrong Answer"}</b></p><p><b>English:</b> ${i.whyEn}</p><p><b>Tenglish:</b> ${i.whyTe}</p><button onclick="nextQuestion()">${quizIndex===4?"See Final Score":"Next Question"}</button>`}
+function nextQuestion(){quizIndex++;quizIndex<5?showQuestion():showResult()}
+function showResult(){let passed=score>=3;document.getElementById("app").innerHTML=`<div class="card"><h2>Quiz Completed 🎉</h2><h3>Score: ${score} / 5</h3><p>${passed?"Super bro! Next lesson unlock cheyyochu.":"Parledu bro, 3 marks vaste next lesson unlock avtundi. Malli try chey."}</p>${wrongAnswers.length?`<h3>Wrong Answers Review</h3>`+wrongAnswers.map(w=>`<p><b>${w.q}</b><br>❌ Your answer: ${w.your}<br>✅ Correct: ${w.correct}<br>${w.whyEn}<br>${w.whyTe}</p><hr>`).join(""):`<p>Anni correcte! 🔥</p>`}${passed?`<button onclick="completeLesson()">Complete Lesson & Unlock Next</button>`:`<button onclick="openLesson(${currentLesson.day})">Read Lesson Again</button>`}<br><br><button class="secondary" onclick="learn()">Back to Lessons</button></div>`}
+function completeLesson(){let n=currentLesson.day+1;if(n>getDay())localStorage.setItem("mmDay",n);learn()}
+function notes(){document.getElementById("app").innerHTML=`<div class="card"><h2>My Notes</h2><textarea id="noteText">${localStorage.getItem("mmNotes")||""}</textarea><button onclick="saveNotes()">Save Notes</button><p id="msg"></p></div>`}
+function saveNotes(){localStorage.setItem("mmNotes",document.getElementById("noteText").value);document.getElementById("msg").innerText="✅ Notes saved"}
+function profile(){document.getElementById("app").innerHTML=`<div class="card"><h2>Profile</h2><p>Level: ${getLevel()}</p><p>Current Day: ${getDay()}</p><p>Lessons Completed: ${Math.min(getDay()-1,2)}</p></div>`}
+home();
+</script>
+</body>
+</html>
+
+ 
