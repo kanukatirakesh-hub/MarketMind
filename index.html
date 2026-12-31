@@ -35,7 +35,8 @@ nav button{flex:1;margin:3px;padding:9px 1px;font-size:12px;background:transpare
 </header>
 <main id="app"></main>
 <nav id="nav"></nav>
-<script>
+  <script>window.onerror=function(m,s,l){alert(m+" line "+l)}</script>
+  <script>
 const $=id=>document.getElementById(id);
 const day=()=>Number(localStorage.getItem("day")||1);
 const level=()=>localStorage.getItem("level")||"Basic";
